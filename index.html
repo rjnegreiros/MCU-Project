@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maratona Marvel • Rumo a Vingadores: Doutor Destino</title>
+  <style>
+    :root {
+      --bg-main: #070a0f;
+      --bg-surface: #0e141f;
+      --bg-card: #131b29;
+      --bg-card-hover: #182336;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      /* Dynamic Hero Theme Variables */
+      --accent-primary: #10b981;
+      --accent-secondary: #34d399;
+      --accent-glow: rgba(16, 185, 129, 0.28);
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-border: rgba(16, 185, 129, 0.42);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(59, 130, 246, 0.07), transparent 40%),
+        var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.35s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 72px;
+    }
+
+    /* Character / Franchise Tabs Carousel */
+    .tabs-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 15, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      margin: -20px -18px 24px;
+      padding: 12px 18px;
+    }
+
+    .tabs-carousel {
+      max-width: 1144px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+      padding-bottom: 4px;
+    }
+
+    .tabs-carousel::-webkit-scrollbar {
+      height: 5px;
+    }
+
+    .tabs-carousel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-secondary);
+      border-color: var(--accent-border);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Hero Banner */
+    .hero-header {
+      background: linear-gradient(145deg, rgba(19, 27, 41, 0.94), rgba(11, 16, 26, 0.96));
+      border: 1px solid var(--accent-border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 36px var(--accent-glow);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-pill.secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+    }
+
+    .hero-header h1 {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .hero-header h1 span {
+      color: var(--accent-secondary);
+      text-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .hero-header p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      max-width: 860px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .stat-card {
+      background: rgba(7, 10, 15, 0.55);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-card.highlight .stat-value {
+      color: var(--accent-secondary);
+    }
+
+    /* Progress Bar */
+    .progress-section {
+      margin-top: 18px;
+      background: rgba(7, 10, 15, 0.5);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      border-radius: 999px;
+      box-shadow: 0 0 14px var(--accent-glow);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text-primary);
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-secondary);
+      border-color: var(--accent-border);
+    }
+
+    .btn.danger:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .search-input {
+      background: rgba(7, 10, 15, 0.7);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      min-width: 230px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-border);
+    }
+
+    /* Acts & Sections */
+    .act-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .act-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    .act-header:hover {
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .act-title-group h2 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .act-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-border);
+    }
+
+    .act-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .act-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+    }
+
+    .act-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .act-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .act-body.collapsed {
+      display: none;
+    }
+
+    /* Media Cards */
+    .media-card {
+      display: grid;
+      grid-template-columns: auto 66px 1fr auto;
+      align-items: center;
+      gap: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+      transform: translateY(-1px);
+    }
+
+    .media-card.premiere {
+      border-color: var(--accent-border);
+      background: linear-gradient(135deg, var(--accent-soft), var(--bg-card) 55%);
+      box-shadow: 0 0 22px var(--accent-glow);
+    }
+
+    .media-card.completed {
+      opacity: 0.62;
+    }
+
+    .media-card.completed .media-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    /* Custom Checkbox */
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      background: rgba(7, 10, 15, 0.5);
+    }
+
+    .custom-check svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 3;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.18s ease;
+      color: #05080c;
+    }
+
+    .media-card.completed .custom-check {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .media-card.completed .custom-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Poster Thumbnail */
+    .poster-thumb {
+      width: 66px;
+      height: 96px;
+      border-radius: 9px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0a0f18;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .poster-thumb img,
+    .poster-thumb svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-lens-reticle {
+      position: absolute;
+      border: 1.5px solid var(--accent-secondary);
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .poster-thumb:hover .poster-lens-reticle {
+      opacity: 1;
+    }
+
+    .poster-zoom-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(7, 10, 15, 0.82);
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .poster-zoom-badge svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* Media Details */
+    .media-content {
+      min-width: 0;
+    }
+
+    .media-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .order-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent-secondary);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .type-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .type-movie {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .type-series {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+    }
+
+    .type-special {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    /* Anti-Spoiler Wrapper */
+    .spoiler-wrapper {
+      position: relative;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: rgba(7, 10, 15, 0.48);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .spoiler-wrapper:hover {
+      border-color: var(--accent-border);
+    }
+
+    .media-note {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      filter: blur(5.5px);
+      user-select: none;
+      opacity: 0.65;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    .spoiler-wrapper.revealed .media-note {
+      filter: none;
+      user-select: text;
+      opacity: 1;
+    }
+
+    .spoiler-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .spoiler-wrapper.revealed .spoiler-hint {
+      opacity: 0;
+    }
+
+    /* Right Metadata */
+    .media-meta-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .duration-tag {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 42px 20px;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 16px;
+      color: var(--text-secondary);
+    }
+
+    /* Floating Hover Magnifying Loupe */
+    .poster-loupe {
+      position: fixed;
+      width: 280px;
+      background: #0c121c;
+      border: 1px solid var(--accent-border);
+      border-radius: 14px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 28px var(--accent-glow);
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .poster-loupe.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .poster-loupe-media {
+      width: 280px;
+      height: 375px;
+      overflow: hidden;
+      position: relative;
+      background: #070a0f;
+    }
+
+    .poster-loupe-media img,
+    .poster-loupe-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.06s linear;
+    }
+
+    .poster-loupe-zoom-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(7, 10, 15, 0.85);
+      color: var(--accent-secondary);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .poster-loupe-caption {
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: #0e1522;
+      border-top: 1px solid var(--border-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Full Poster Modal */
+    .poster-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.86);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 10000;
+    }
+
+    .poster-modal.open {
+      display: flex;
+    }
+
+    .poster-modal-card {
+      background: #0f1623;
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px var(--accent-glow);
+    }
+
+    .poster-modal-box {
+      width: 100%;
+      height: 540px;
+      overflow: hidden;
+      background: #070a0f;
+      cursor: zoom-in;
+      position: relative;
+    }
+
+    .poster-modal-box.zoomed {
+      cursor: zoom-out;
+    }
+
+    .poster-modal-box img,
+    .poster-modal-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.14s ease-out;
+    }
+
+    .poster-modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poster-modal-footer h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .poster-modal-footer p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-zoom-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .media-card {
+        grid-template-columns: auto 56px 1fr;
+      }
+      .media-meta-right {
+        grid-column: 3;
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      .poster-loupe {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="tabs-wrapper" aria-label="Seleção de Cronologia">
+      <div class="tabs-carousel" id="tabsCarousel">
+        <button class="tab-btn active" data-page="doomsday" onclick="switchPage('doomsday')">Doctor Doom</button>
+        <button class="tab-btn" data-page="wanda" onclick="switchPage('wanda')">Scarlet Witch</button>
+        <button class="tab-btn" data-page="spiderman" onclick="switchPage('spiderman')">Spider-Man</button>
+        <button class="tab-btn" data-page="xmen" onclick="switchPage('xmen')">X-Men</button>
+        <button class="tab-btn" data-page="guardians" onclick="switchPage('guardians')">Guardians of the Galaxy</button>
+        <button class="tab-btn" data-page="ironman" onclick="switchPage('ironman')">Iron Man</button>
+        <button class="tab-btn" data-page="captainamerica" onclick="switchPage('captainamerica')">Captain America</button>
+        <button class="tab-btn" data-page="thor" onclick="switchPage('thor')">Thor</button>
+        <button class="tab-btn" data-page="hulk" onclick="switchPage('hulk')">Hulk (MCU)</button>
+        <button class="tab-btn" data-page="blackwidow" onclick="switchPage('blackwidow')">Black Widow</button>
+        <button class="tab-btn" data-page="blackpanther" onclick="switchPage('blackpanther')">Black Panther</button>
+        <button class="tab-btn" data-page="captainmarvel" onclick="switchPage('captainmarvel')">Captain Marvel</button>
+        <button class="tab-btn" data-page="hawkeye" onclick="switchPage('hawkeye')">Hawkeye</button>
+        <button class="tab-btn" data-page="strange" onclick="switchPage('strange')">Doctor Strange</button>
+        <button class="tab-btn" data-page="antman" onclick="switchPage('antman')">Ant-Man</button>
+        <button class="tab-btn" data-page="defenders" onclick="switchPage('defenders')">The Defenders</button>
+      </div>
+    </nav>
+
+    <header class="hero-header">
+      <div class="hero-badges">
+        <span class="badge-pill" id="hero-badge-main">Cronologia Oficial • MCU & Multiverso</span>
+        <span class="badge-pill secondary" id="hero-badge-sub">Rumo a 18 de Dezembro de 2026</span>
+      </div>
+      <h1 id="hero-title">Maratona <span>Doctor Doom (Avengers: Doomsday)</span></h1>
+      <p id="hero-description">
+        Checklist interativo em ordem narrativa. Passe o mouse sobre a capa para ampliar com zoom localizado, clique na capa para abrir o pôster completo, marque cada título concluído e clique sobre as observações ofuscadas quando quiser ler sem risco de spoilers.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-card highlight">
+          <div class="stat-label">Progresso</div>
+          <div class="stat-value" id="stat-percent">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Concluídos</div>
+          <div class="stat-value" id="stat-count">0 / 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tempo Assistido</div>
+          <div class="stat-value" id="stat-watched">0h 00m</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tempo Restante</div>
+          <div class="stat-value" id="stat-remaining">0h 00m</div>
+        </div>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-top">
+          <span id="progress-status">Pronto para iniciar a maratona</span>
+          <span id="total-runtime-label">Duração total: 0h 00m</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Filtros e Busca">
+      <div class="filter-group">
+        <button class="btn active" data-filter="all" onclick="setFilter('all')">Todos</button>
+        <button class="btn" data-filter="pending" onclick="setFilter('pending')">Pendentes</button>
+        <button class="btn" data-filter="completed" onclick="setFilter('completed')">Assistidos</button>
+        <button class="btn" data-filter="movie" onclick="setFilter('movie')">Filmes</button>
+        <button class="btn" data-filter="series" onclick="setFilter('series')">Séries / Especiais</button>
+      </div>
+
+      <div class="filter-group">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Buscar filme, série ou personagem..."
+          oninput="handleSearch(this.value)"
+        />
+        <button class="btn" onclick="toggleAllActs(true)">Expandir Atos</button>
+        <button class="btn" onclick="toggleAllActs(false)">Recolher Atos</button>
+        <button class="btn danger" onclick="resetProgress()">Zerar Aba</button>
+      </div>
+    </section>
+
+    <main id="acts-container"></main>
+  </div>
+
+  <!-- Hover Magnifying Glass Loupe -->
+  <div class="poster-loupe" id="poster-loupe" aria-hidden="true">
+    <div class="poster-loupe-media" id="poster-loupe-media"></div>
+    <span class="poster-loupe-zoom-pill" id="poster-loupe-zoom-pill">2.0x</span>
+    <div class="poster-loupe-caption" id="poster-loupe-caption"></div>
+  </div>
+
+  <!-- Full Poster Modal -->
+  <div class="poster-modal" id="poster-modal" onclick="closePosterModal()">
+    <div class="poster-modal-card" onclick="event.stopPropagation()">
+      <div class="poster-modal-box" id="modal-poster-box"></div>
+      <div class="poster-modal-footer">
+        <div>
+          <h3 id="modal-poster-title"></h3>
+          <p id="modal-poster-sub"></p>
+        </div>
+        <div class="modal-zoom-controls">
+          <span class="modal-zoom-status" id="modal-zoom-status">Pôster completo (1.0x)</span>
+          <div class="filter-group">
+            <button class="btn" onclick="stepModalZoom(-0.4)">-</button>
+            <button class="btn" onclick="stepModalZoom(0.4)">+</button>
+            <button class="btn" onclick="resetModalZoom()">100%</button>
+            <button class="btn" onclick="closePosterModal()">Fechar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY_V2 = "mcu_doomsday_marathon_v2";
+    const LEGACY_STORAGE_KEY = "mcu_doomsday_marathon_v1";
+
+    // Mapeamento de IDs do Google Drive para os pôsteres (endpoint de alta resolução lh3.googleusercontent.com)
+    // Basta colar o ID do arquivo do Google Drive em qualquer chave vazia para ativar a capa oficial.
+    const DRIVE_POSTER_IDS = {
+      acrossspiderverse: "15GIY8mLIl2dFZlShqDWe2Ge04HYk893v",
+      agatha: "17xJvVb6JBa5x02exy_HrDRyGmRK-KAZQ",
+      agentcarter1: "1VaPKD-BfOm47BymuKxYx3y5rx-mEXJzp",
+      agentcarter2: "1KkkGadcDxfn8UZMAulQqMD4Ldn7RwWql",
+      antman1: "1lsJKsikAgZ8pkBYtnwW76Kw8Fl8FdfMj",
+      antman2: "1CggdQM9_2r2zAmtPMKGKsUI8MZY9OAsU",
+      avengers: "1A0ZC_biNpIN450APbJP-azBNUUf93BVj",
+      blackpanther1: "1nRT7leFg3n3llC9TdszhkzNx8cSGUQd2",
+      blackwidow: "1rPLa70oHoLTtp4qnlhrcCS1habNTp190",
+      brandnewday: "1s-ubBTQvcs1dmDM2DoU9GFwjxpwIGckr",
+      cap1: "1fO-H4qHzYyjpgkFxrBiYK4OiIu4c1RA9",
+      cap2: "10pd3GonoBB6JXyWE82ppHPttBwLXD6qA",
+      cap4: "18Wd1Sn-MZJrmm_4YW1xPYiFpdGJezYw6",
+      captainmarvel: "1TAjTNXcKNQfVLttV8NeLRSO8BVRRTfrp",
+      civilwar: "16GpUBhe6SlrJ5nl8BbytzRJO_pkxlFPh",
+      daredevil1: "1wnfNVV_bRIosY04xnmLrGFSlFVjiPwjR",
+      daredevil2: "1QP97ZmgUSRhfWPItd5_agaXf46-dK6vR",
+      daredevil3: "1w_Mzfe8vGhp5cLpxc9Q5kzXXc2z3__mg",
+      daredevilba1: "1xHu_aIJ9wS5W-ywn5bZgYtS5nRNKCgpk",
+      daredevilba2: "1trbO7WNal_vSL4n-g3F-xdJGwMSH57fc",
+      deadpool1: "1LjRdjZKcphSoGBk0jQ3WIa295a-ZodjS",
+      deadpool2: "14lX2Ny8INN-EyTu9OpmD3Y6YAvbenl5S",
+      deadpool3: "1xdUm4j65OeTSwn2RvSnEmCz8JHpNw10X",
+      doctorstrange1: "129kgXKB_zIVwJ3FHqkkElAAUGp7ycqsU",
+      dofp: "1Wg7Y5BIOiuY65958PQq6sc1K9oxSqvU0",
+      doomsday: "18hi9tLJ1Bf8hXZt1A_bc_mpUVL2LlKZZ",
+      echo: "19G0KR7WGbyuuh-2gdGd19Rc54E30EXc2",
+      endgame: "14t2KdoEQJED0KSG_OMfkI2WXz_XMSvol",
+      eternals: "138ogBiyYlDscIqzSv1zOrrqMAecgXTqN",
+      eyesofwakanda: "1J5gFzgzleWFt8Xx4sR6VLkteY8Vb7EPw",
+      f4: "10t7rcWgWDtW4Mgw6LZKFoHvdBMd_ns7l",
+      farfromhome: "16RSkkVh4FREXOnWY90CgHF5ncE1gHsSV",
+      gotg1: "1Seu_mUcoGChxwxiqgLvMV1IblXem_Slp",
+      gotg2: "1kkvEsYXmXPXuhESOpBHvBZzL4lJNpq0o",
+      gotg3: "1sBwyUe2jZJy9D4ZXS244tbUm_a3krG02",
+      gotgholiday: "1FOiMhdx-DcwIbTIjJbF_Xp_ZrhcHDBzG",
+      hawkeye: "1zCmFQlrc9Es6-QsZQQWD6dDadO3vgF1p",
+      homecoming: "1rYNJOTYz4tDJLB4d9lvLuWOprd1BWFit",
+      hulk2008: "1qhCDsE5a52390P5nzRyoESkAAx0J-sWw",
+      iamgroot1: "18opYUyd5QypX2A6O3TAPCAKd0AxmSUlB",
+      iamgroot2: "1SHvjslan1RU-cVGSxAJdxpycpiEocCQv",
+      infinitywar: "196BDTEDFjCwt8R9mPEF7aKTO8-hSSTIK",
+      intospiderverse: "1-rCEmoaXU7vjiCmDfPmu7Ihl_Bi_r0zv",
+      ironfist1: "1FoMZad2YHnLHQXGIv-A57KVn4gPSGXW7",
+      ironfist2: "1LImLAQeriZ8xPaCENBy1IfM3VjL1X6yC",
+      ironheart: "1dh63Z4fA9JTBgceo6ht7IrMB2p2uaSYk",
+      ironman1: "1bTcYs2BGqwYtC6DE8xvJX5RRZ_dKAmQF",
+      ironman2: "1ZmBgZZ8ai6ONVqYjWIe3bYtQFhGrNud2",
+      ironman3: "1pe0_hCYytV3BL-C_McBc9okovBA1L1AF",
+      jessicajones1: "1IlvoHw1TbVZvNguPAZ9pEcSqDfyLUH7b",
+      jessicajones2: "1y-H4sJSXdG7jIW-UQXKLwy6jPb8s5TLz",
+      jessicajones3: "1ioQ7ksh64igWobWbHI9_AVN9lE4I55z2",
+      logan: "17OI0Pkfk2GRWxA4IlAgLr3jngCAs9PC-",
+      loki1: "1ebqA1lNBtcObd9ZHjuvpDoQNiMf1_jhf",
+      loki2: "1fK_GCAmmb3lyLEufTvfbZ7KZzrue_p9O",
+      lukecage1: "1rAl0CyYtIE2KO5h6MHzknqP5994VmeDR",
+      lukecage2: "1zVOlFj_DSp5cKnXstaZqV2nYOOX4xlxF",
+      mom: "11tF8xgw9Qkp4D-2qLf_oEUOtQs3y58QP",
+      moonknight: "1evbWQ9uDhYLiZsNxe1vmRzNmZnEi3uJ7",
+      msmarvel: "12Ak60Cknq_t_Cs7xaf95AtEUvpxDl8QB",
+      newmutants: "1VsPX4qVApkwsWhEPFNvTnYYYxokTiGDz",
+      nowayhome: "1Ch85zWrxcRzEyB0cfwkpixUgMdz4xNM5",
+      oneshot_agentcarter: "1xuK5pWcuLZFj63ZO4EnjvAltgniVJYNM",
+      oneshot_item47: "11sk9h9epjabv-cusSCGtjU8PNy5Xk6fd",
+      punisher1: "1JZVHiiCACp835xxErhNqKRNfVJh5WHpv",
+      punisher2: "1gzkrgz92pWLulr0IS0jbDW_SRt7xtqed",
+      punisher_special: "19c2zTXo8D6oIRqdNt8PpYlaH3NEmGxe0",
+      quantumania: "142-l6NIRF8_N-p1K5dEGe-z8gs3kBrUG",
+      secretinvasion: "1-JVwKKuJ9vB0_Eyby529r67ifUaO6XFM",
+      shangchi: "1uC7oEGUVfPTlFWwSUgpnnYNlGkg-H1sB",
+      shehulk: "15Xk6OIsAww9EhxObXrj3F75vDPcsQlTd",
+      spiderman1: "1XAc2t1QgaEFzVIWYNirpwwoQXZ3S7uLJ",
+      spiderman2: "12zU1Y9941KrFv2VGOi-9wzKPpG8Nndnj",
+      spiderman3: "12-aEf7sa2i4C0QTpQTOfznOUi25SAZRo",
+      tasm1: "11CbcigBgO8_r7kCCCJ76r-N6ZiaHAkRa",
+      tasm2: "1XNDEgO_Pt7g2kuvvFHhZ3qMcESxmd3tV",
+      tfatws: "1JjoIrODRZZqr6wE8Rnf3bnuXQpbVYkSG",
+      thedefenders: "11etafTg6bimkSiV0AvBkWPxWqVhN73Vr",
+      themarvels: "1ZjLsLBzYaNCdlF4IGZS0aCPt1JyWFDX4",
+      thewolverine: "1Wl1aAeL86G7344pcUXYthvjPUVGAu48C",
+      thor1: "1ZMJl7erxR96UTGLI38B3Y8UXtgZsDv_r",
+      thor2: "1zS5V7kHUMNHohLPc4d3Kky7VxsItQBWO",
+      thor3: "1OEli9VHSqH-Ythz4enJYGX4SfsYjQi5-",
+      thor4: "1uxEk-ouxEGrLFP3rKBZcZ02s8XNj5UuU",
+      thunderbolts: "11cPtB4CyjQoy8SoC03mHlHEvC72ptBBX",
+      ultron: "16ff4E14zngl-WWsFeo0OxL51hiNW6clJ",
+      visionquest: "1J7dlijPgjfxwrFU4LIJ1N60mPQtDUTPs",
+      wakanda2: "1KNCyaGBsp9VmtedTLwwtdfcXz3ZMF8YR",
+      wandavision: "1sG8URT1B0QbfIMoR7McNww0a9QFdQsat",
+      wonderman: "1KhwzAyrLj_INwgK84tfAiKXAsfoEFCqg",
+      xmen1: "1wh0BOzACW3l2oujLcU805LVoYn_cik5i",
+      xmen2: "1cA2vn0fQiDvQNu469s61Nk9u354UQNPG",
+      xmen3: "1RyUciqSQcc9Vi25U5Aqa5yfG-zi5eQXO",
+      xmenapocalypse: "1m1p-xoNkcuPV6P7EM1OXbjTh0X6tSa2l",
+      xmendarkphoenix: "1oW3e0mNyg41rpjmwWs-3ClFINwCAKesf",
+      xmenfirstclass: "1sIYqL2eBCPCD2cYxRNNYjBsD6hhRVcIq",
+      xmenorigins: "1ilXLPC-fp_v2gmotsJffTUSRy_gaqgIO"
+    };
+
+    const POSTER_PALETTES = {
+      doomsday: ["#064e3b", "#10b981", "DOOM"],
+      wandavision: ["#7f1d1d", "#f43f5e", "SCARLET"],
+      agatha: ["#4c1d95", "#a855f7", "COVEN"],
+      visionquest: ["#1e293b", "#38bdf8", "VISION"],
+      loki1: ["#14532d", "#4ade80", "TVA"],
+      loki2: ["#065f46", "#34d399", "MULTIVERSE"],
+      mom: ["#7c2d12", "#fb923c", "STRANGE"],
+      quantumania: ["#581c87", "#c084fc", "QUANTUM"],
+      themarvels: ["#78350f", "#fbbf24", "MARVELS"],
+      deadpool3: ["#881337", "#facc15", "DP & W"],
+      cap4: ["#1e3a8a", "#60a5fa", "CAPTAIN"],
+      thunderbolts: ["#334155", "#eab308", "NEW AVENGERS"],
+      f4: ["#0c4a6e", "#38bdf8", "4"],
+      brandnewday: ["#991b1b", "#3b82f6", "SPIDER-MAN"],
+      spiderman1: ["#991b1b", "#ef4444", "SPIDER-MAN"],
+      spiderman2: ["#7f1d1d", "#f87171", "SPIDER-MAN 2"],
+      spiderman3: ["#18181b", "#a1a1aa", "SYMBIOTE"],
+      tasm1: ["#1d4ed8", "#ef4444", "AMAZING"],
+      tasm2: ["#1e40af", "#38bdf8", "ELECTRO"],
+      homecoming: ["#b91c1c", "#60a5fa", "QUEENS"],
+      farfromhome: ["#1e3a8a", "#f87171", "EUROPE"],
+      nowayhome: ["#4c1d95", "#f43f5e", "NO WAY HOME"],
+      intospiderverse: ["#be185d", "#38bdf8", "MILES"],
+      acrossspiderverse: ["#701a75", "#fb7185", "2099"],
+      xmenfirstclass: ["#854d0e", "#facc15", "1962"],
+      xmenorigins: ["#3f3f46", "#d4d4d8", "WEAPON X"],
+      xmen1: ["#1e293b", "#eab308", "X-MEN"],
+      xmen2: ["#0f172a", "#38bdf8", "X2"],
+      xmen3: ["#7f1d1d", "#f59e0b", "PHOENIX"],
+      thewolverine: ["#7c2d12", "#f87171", "JAPAN"],
+      dofp: ["#451a03", "#f59e0b", "1973"],
+      xmenapocalypse: ["#1e1b4b", "#818cf8", "APOCALYPSE"],
+      xmendarkphoenix: ["#881337", "#fb923c", "DARK PHOENIX"],
+      newmutants: ["#1f2937", "#94a3b8", "MUTANTS"],
+      logan: ["#27272a", "#a1a1aa", "LOGAN"],
+      deadpool1: ["#991b1b", "#f87171", "DEADPOOL"],
+      deadpool2: ["#7f1d1d", "#fb7185", "X-FORCE"],
+      gotg1: ["#4c1d95", "#fb923c", "GUARDIANS"],
+      gotg2: ["#701a75", "#f472b6", "VOL. 2"],
+      gotg3: ["#1e3a8a", "#fb923c", "VOL. 3"],
+      gotgholiday: ["#14532d", "#ef4444", "HOLIDAY"],
+      iamgroot1: ["#365314", "#a3e635", "GROOT"],
+      iamgroot2: ["#3f6212", "#bef264", "GROOT S2"],
+      ironman1: ["#991b1b", "#facc15", "MARK I"],
+      ironman2: ["#7f1d1d", "#38bdf8", "STARK"],
+      ironman3: ["#7c2d12", "#fbbf24", "MARK XLII"],
+      avengers: ["#1e3a8a", "#60a5fa", "A"],
+      ultron: ["#334155", "#f87171", "ULTRON"],
+      civilwar: ["#1e293b", "#ef4444", "CIVIL WAR"],
+      infinitywar: ["#4c1d95", "#fbbf24", "INFINITY"],
+      endgame: ["#312e81", "#c084fc", "ENDGAME"],
+      secretinvasion: ["#14532d", "#86efac", "SKRULL"],
+      ironheart: ["#9f1239", "#fb7185", "IRONHEART"],
+      wonderman: ["#7f1d1d", "#facc15", "WONDER"],
+      cap1: ["#1e3a8a", "#ef4444", "1943"],
+      oneshot_agentcarter: ["#881337", "#fbbf24", "SSR"],
+      agentcarter1: ["#7f1d1d", "#60a5fa", "CARTER"],
+      agentcarter2: ["#78350f", "#fbbf24", "LA 1947"],
+      cap2: ["#0f172a", "#94a3b8", "HYDRA"],
+      tfatws: ["#1d4ed8", "#f87171", "SHIELD"],
+      eternals: ["#78350f", "#fcd34d", "CELESTIAL"],
+      thor1: ["#0c4a6e", "#38bdf8", "MJOLNIR"],
+      thor2: ["#31102f", "#f43f5e", "AETHER"],
+      thor3: ["#7c2d12", "#facc15", "RAGNAROK"],
+      thor4: ["#4c1d95", "#38bdf8", "LOVE & THUNDER"],
+      hulk2008: ["#14532d", "#4ade80", "GAMMA"],
+      shangchi: ["#991b1b", "#fbbf24", "TEN RINGS"],
+      shehulk: ["#15803d", "#c084fc", "SHE-HULK"],
+      blackwidow: ["#18181b", "#f43f5e", "RED ROOM"],
+      hawkeye: ["#4c1d95", "#a78bfa", "RONIN"],
+      eyesofwakanda: ["#3b0764", "#c084fc", "WAKANDA"],
+      blackpanther1: ["#2e1065", "#a855f7", "VIBRANIUM"],
+      wakanda2: ["#0f172a", "#38bdf8", "TALOKAN"],
+      captainmarvel: ["#1e3a8a", "#fbbf24", "HIGHER"],
+      msmarvel: ["#6d28d9", "#fbbf24", "KAMALA"],
+      echo: ["#7c2d12", "#fdba74", "ECHO"],
+      doctorstrange1: ["#78350f", "#fb923c", "SANCTUM"],
+      antman1: ["#7f1d1d", "#f87171", "PYM"],
+      daredevil1: ["#7f1d1d", "#ef4444", "HELL'S KITCHEN"],
+      daredevil2: ["#881337", "#f43f5e", "PUNISHER"],
+      daredevil3: ["#450a0a", "#fca5a5", "BORN AGAIN"],
+      daredevilba1: ["#991b1b", "#f87171", "MAYOR FISK"],
+      daredevilba2: ["#7f1d1d", "#fb7185", "RESISTANCE"],
+      jessicajones1: ["#312e81", "#818cf8", "ALIAS"],
+      jessicajones2: ["#1e1b4b", "#a5b4fc", "IGH"],
+      jessicajones3: ["#1e293b", "#94a3b8", "JESSICA"],
+      lukecage1: ["#713f12", "#facc15", "HARLEM"],
+      lukecage2: ["#854d0e", "#fde047", "POWER MAN"],
+      ironfist1: ["#14532d", "#facc15", "K'UN-LUN"],
+      ironfist2: ["#166534", "#fde047", "CHI"],
+      thedefenders: ["#3f3f46", "#f43f5e", "DEFENDERS"],
+      punisher1: ["#18181b", "#e4e4e7", "CASTLE"],
+      punisher2: ["#27272a", "#d4d4d8", "JIGSAW"],
+      punisher_special: ["#09090b", "#f87171", "ONE LAST TARGET"]
+    };
+
+    function getDriveHighResUrl(driveId) {
+      return `https://lh3.googleusercontent.com/d/${driveId}=w1000`;
+    }
+
+    function getDriveFallbackUrl(driveId) {
+      return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`;
+    }
+
+    function buildSvgPoster(posterKey, title) {
+      const [c1, c2, tag] = POSTER_PALETTES[posterKey] || ["#1e293b", "#38bdf8", "MARVEL"];
+      const safeTitle = escapeHtml(title || "Marvel Studios");
+      const lines = safeTitle.length > 26
+        ? [safeTitle.slice(0, 24).trim(), safeTitle.slice(24, 48).trim() + (safeTitle.length > 48 ? "…" : "")]
+        : [safeTitle];
+
+      return `
+        <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${safeTitle}">
+          <defs>
+            <linearGradient id="g_${posterKey}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="100%" stop-color="#070a0f" />
+            </linearGradient>
+            <radialGradient id="r_${posterKey}" cx="50%" cy="34%" r="55%">
+              <stop offset="0%" stop-color="${c2}" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="200" height="300" fill="url(#g_${posterKey})" />
+          <rect width="200" height="300" fill="url(#r_${posterKey})" />
+          <circle cx="100" cy="112" r="56" fill="none" stroke="${c2}" stroke-opacity="0.32" stroke-width="1.5" />
+          <circle cx="100" cy="112" r="42" fill="none" stroke="${c2}" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="4 4" />
+          <rect x="56" y="18" width="88" height="18" rx="3" fill="#dc2626" />
+          <text x="100" y="30" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="10" letter-spacing="2">MARVEL</text>
+          <text x="100" y="118" text-anchor="middle" fill="${c2}" font-family="Arial, sans-serif" font-weight="900" font-size="18" letter-spacing="1.5">${escapeHtml(tag)}</text>
+          <line x1="28" y1="215" x2="172" y2="215" stroke="${c2}" stroke-opacity="0.35" stroke-width="1" />
+          <text x="100" y="238" text-anchor="middle" fill="#f8fafc" font-family="Arial, sans-serif" font-weight="700" font-size="11.5">${lines[0]}</text>
+          ${lines[1] ? `<text x="100" y="254" text-anchor="middle" fill="#cbd5e1" font-family="Arial, sans-serif" font-weight="600" font-size="10.5">${lines[1]}</text>` : ""}
+        </svg>
+      `;
+    }
+
+    function handlePosterError(imgEl, posterKey, title) {
+      if (!imgEl.dataset.triedFallback && imgEl.dataset.fallback) {
+        imgEl.dataset.triedFallback = "1";
+        imgEl.src = imgEl.dataset.fallback;
+        return;
+      }
+      const parent = imgEl.parentElement;
+      if (parent) {
+        imgEl.outerHTML = buildSvgPoster(posterKey, title);
+      }
+    }
+
+    function getPosterMarkup(posterKey, title) {
+      const driveId = DRIVE_POSTER_IDS[posterKey];
+      if (driveId) {
+        const safeTitle = escapeHtml(title);
+        return `<img src="${getDriveHighResUrl(driveId)}" data-fallback="${getDriveFallbackUrl(driveId)}" alt="${safeTitle}" loading="lazy" onerror="handlePosterError(this, '${posterKey}', '${safeTitle}')" />`;
+      }
+      return buildSvgPoster(posterKey, title);
+    }
+
+    // 1. DATA: DOCTOR DOOM (AVENGERS: DOOMSDAY)
+    const DOOMSDAY_DATA = [
+      {
+        act: "Ato I",
+        title: "As Fundações dos Vingadores e das Joias do Infinito",
+        subtitle: "2012 – 2019 • A formação da equipe, a Guerra Civil e o estalo que fraturou o tempo",
+        items: [
+          { id: "avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Reúne os seis Vingadores originais diante da primeira ameaça extraterrestre liderada por Loki e o Tesseract." },
+          { id: "ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Apresenta Wanda Maximoff, Visão e o medo de Tony Stark de uma ameaça cósmica capaz de destruir a Terra." },
+          { id: "civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Divide os Vingadores antes da chegada de Thanos e apresenta T'Challa e o jovem Peter Parker." },
+          { id: "thor3", title: "Thor: Ragnarok", year: "2017", type: "movie", duration: 130, posterKey: "thor3", note: "Destrói Asgard e coloca Thor e Loki na rota direta da nave de Thanos." },
+          { id: "infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Thanos reúne todas as Joias do Infinito e apaga metade da vida no universo." },
+          { id: "endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "O Assalto no Tempo cria ramificações temporais — e Tony Stark se sacrifica para derrotar Thanos." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "A Ruptura da Linha do Tempo Sagrada",
+        subtitle: "2021 – 2023 • O despertar da Magia do Caos e a Árvore do Multiverso",
+        items: [
+          { id: "wandavision", title: "WandaVision (Série Completa)", year: "2021", type: "series", duration: 350, posterKey: "wandavision", note: "Transforma Wanda na Feiticeira Escarlate e apresenta Monica Rambeau e seus poderes ligados à energia cósmica." },
+          { id: "loki1", title: "Loki — Temporada 1", year: "2021", type: "series", duration: 280, posterKey: "loki1", note: "Destrói a Linha do Tempo Sagrada e dá origem às infinitas ramificações e incursões multiversais." },
+          { id: "loki2", title: "Loki — Temporada 2", year: "2023", type: "series", duration: 315, posterKey: "loki2", note: "Loki se torna o Deus das Histórias sustentando a Árvore do Multiverso — alvo direto de qualquer conquistador multiversal." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "Incursões, Mutantes e a Nova Era",
+        subtitle: "2022 – 2025 • As peças de tabuleiro se posicionam entre as Terras paralelas",
+        items: [
+          { id: "mom", title: "Doutor Estranho no Multiverso da Loucura", year: "2022", type: "movie", duration: 126, posterKey: "mom", note: "Define o conceito de Incursões (colisão e destruição de universos) e apresenta Clea na cena pós-créditos." },
+          { id: "quantumania", title: "Homem-Formiga e a Vespa: Quantumania", year: "2023", type: "movie", duration: 124, posterKey: "quantumania", note: "Explora o Reino Quântico e o colapso do Conselho dos Kangs, abrindo o vácuo de poder ocupado por Destino." },
+          { id: "themarvels", title: "As Marvels", year: "2023", type: "movie", duration: 105, posterKey: "themarvels", note: "Cena pós-créditos crucial: Monica Rambeau fica presa na realidade dos X-Men ao lado do Fera (Kelsey Grammer)." },
+          { id: "deadpool3", title: "Deadpool & Wolverine", year: "2024", type: "movie", duration: 128, posterKey: "deadpool3", note: "Conecta a Terra-10005 (universo X-Men) à AVT, apresentando Gambit (Channing Tatum) e X-23 no Vazio." },
+          { id: "cap4", title: "Capitão América: Admirável Mundo Novo", year: "2025", type: "movie", duration: 118, posterKey: "cap4", note: "Sam Wilson assume oficialmente o escudo e recebe a missão de reconstruir os Vingadores diante de ameaças globais." },
+          { id: "thunderbolts", title: "Thunderbolts*", year: "2025", type: "movie", duration: 126, posterKey: "thunderbolts", note: "Yelena Belova, Bucky Barnes, Guardião Vermelho e Sentinela formam os Novos Vingadores — e detectam a nave do Quarteto." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "A Chegada de Victor von Doom",
+        subtitle: "2025 – 2026 • O prelúdio direto e o grande evento cinematográfico",
+        items: [
+          { id: "f4", title: "Quarteto Fantástico: Primeiros Passos", year: "2025", type: "movie", duration: 115, posterKey: "f4", note: "Obrigatório: apresenta Reed Richards, Sue Storm, Johnny Storm, Coisa e a cena pós-créditos com o Doutor Destino e Franklin Richards." },
+          { id: "brandnewday", title: "Homem-Aranha: Um Novo Dia", year: "2026", type: "movie", duration: 135, posterKey: "brandnewday", note: "Último capítulo antes da reunião dos heróis; posiciona Peter Parker no novo cenário urbano e multiversal de Nova York." },
+          { id: "doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "O evento culminante: Victor von Doom (Robert Downey Jr.) reúne Vingadores, Novos Vingadores, Quarteto Fantástico e X-Men contra o colapso do Multiverso." }
+        ]
+      }
+    ];
+
+    // 2. DATA: SCARLET WITCH (WANDA MAXIMOFF)
+    const WANDA_DATA = [
+      {
+        act: "Ato I",
+        title: "O Despertar da Joia da Mente e Sokovia",
+        subtitle: "2014 – 2015 • Os experimentos da HYDRA, a perda de Pietro e a entrada nos Vingadores",
+        items: [
+          { id: "w_cap2", title: "Capitão América 2: O Soldado Invernal (Cena Pós-Créditos)", year: "2014", type: "special", duration: 5, posterKey: "cap2", note: "Primeira aparição de Wanda e Pietro Maximoff na base secreta do Barão Strucker, testando seus poderes com o Cetro de Loki." },
+          { id: "w_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Wanda manipula as mentes dos Vingadores, alia-se inicialmente a Ultron, perde seu irmão gêmeo Pietro em Sokovia e se junta à equipe." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Cisma de Lagos e o Romance com o Visão",
+        subtitle: "2016 – 2018 • O isolamento no Complexo, a fuga e a tragédia de Wakanda",
+        items: [
+          { id: "w_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Após o incidente em Lagos, Wanda é confinada por Tony Stark e Visão, escolhe o lado de Steve Rogers e acaba presa na Balsa." },
+          { id: "w_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Vivendo escondida com Visão na Escócia, Wanda é forçada a destruir a Joia da Mente — apenas para ver Thanos voltar no tempo e matá-lo novamente." },
+          { id: "w_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Retorna no Blip movida pelo luto e quase derrota Thanos sozinha no campo de batalha antes do bombardeio da nave." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "O Hex de Westview e a Ascensão da Feiticeira Escarlate",
+        subtitle: "2021 • WandaVision (Episódio por Episódio — 2023 na cronologia do MCU)",
+        items: [
+          { id: "wv_ep1", title: "WandaVision — Ep. 1: Filmado Diante de Uma Plateia", year: "2021", type: "series", duration: 30, posterKey: "wandavision", note: "Wanda e Visão vivem uma sitcom clássica dos anos 50 em Westview, escondendo seus poderes no jantar com o Sr. Hart." },
+          { id: "wv_ep2", title: "WandaVision — Ep. 2: Não Mude de Canal", year: "2021", type: "series", duration: 37, posterKey: "wandavision", note: "No show de talentos dos anos 60, a realidade começa a rachar com o rádio misterioso, o helicóptero colorido e a gravidez súbita de Wanda." },
+          { id: "wv_ep3", title: "WandaVision — Ep. 3: Agora em Cores", year: "2021", type: "series", duration: 33, posterKey: "wandavision", note: "Nascem os gêmeos Tommy e Billy; Wanda expulsa Geraldine (Monica Rambeau) do Hex ao ouvir o nome de Ultron e Pietro." },
+          { id: "wv_ep4", title: "WandaVision — Ep. 4: Interrompemos Este Programa", year: "2021", type: "series", duration: 35, posterKey: "wandavision", note: "Perspectiva da S.W.O.R.D. fora da anomalia: revela como Monica, Jimmy Woo e Darcy Lewis descobrem que Wanda controla toda a cidade." },
+          { id: "wv_ep5", title: "WandaVision — Ep. 5: Em Um Episódio Muito Especial...", year: "2021", type: "series", duration: 42, posterKey: "wandavision", note: "Wanda confronta a S.W.O.R.D. diretamente, os gêmeos crescem rapidamente e 'Pietro' (Evan Peters) bate à porta." },
+          { id: "wv_ep6", title: "WandaVision — Ep. 6: Um Novo Halloween Assustador!", year: "2021", type: "series", duration: 38, posterKey: "wandavision", note: "Billy e Tommy manifestam seus poderes; Visão tenta atravessar a barreira e Wanda expande o Hex engolindo a base da S.W.O.R.D." },
+          { id: "wv_ep7", title: "WandaVision — Ep. 7: Quebrando a Quarta Parede", year: "2021", type: "series", duration: 38, posterKey: "wandavision", note: "No estilo falso documentário, Agnes se revela como a bruxa Agatha Harkness e sequestra os gêmeos no porão." },
+          { id: "wv_ep8", title: "WandaVision — Ep. 8: Nos Episódios Anteriores", year: "2021", type: "series", duration: 47, posterKey: "wandavision", note: "Agatha conduz Wanda por suas memórias: a bomba em Sokovia, o contato com a Joia da Mente e a explosão de luto que criou o Hex e o novo Visão." },
+          { id: "wv_ep9", title: "WandaVision — Ep. 9: O Grande Final", year: "2021", type: "series", duration: 50, posterKey: "wandavision", note: "Wanda absorve as runas de Agatha, assume o manto mítico da Feiticeira Escarlate, desfaz o Hex e começa a estudar o Darkhold na cabana isolada." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "A Corrupção do Darkhold e a Queda em Wundagore",
+        subtitle: "2022 • A busca pelos filhos no Multiverso e o sacrifício no Monte Wundagore",
+        items: [
+          { id: "w_mom", title: "Doutor Estranho no Multiverso da Loucura", year: "2022", type: "movie", duration: 126, posterKey: "mom", note: "Corrompida pelo Darkhold, Wanda persegue America Chavez pelo Multiverso, massacra Kamar-Taj e os Illuminati da Terra-838, mas se redime destruindo o Templo de Wundagore." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "O Caminho das Bruxas e o Retorno de Billy Maximoff",
+        subtitle: "2024 • Agatha Desde Sempre (Todos os 9 Episódios)",
+        items: [
+          { id: "agatha_ep1", title: "Agatha Desde Sempre — Ep. 1: Procurando a Estrada", year: "2024", type: "series", duration: 38, posterKey: "agatha", note: "Agatha desperta do feitiço de Wanda em Westview com a ajuda da misteriosa Rio Vidal e do jovem Teen, descobrindo que o corpo da Feiticeira Escarlate desapareceu." },
+          { id: "agatha_ep2", title: "Agatha Desde Sempre — Ep. 2: Círculo Costurado com Destino", year: "2024", type: "series", duration: 39, posterKey: "agatha", note: "Sem poderes, Agatha recruta um coven improvisado (Lilia, Jennifer Kale, Alice e a Sra. Hart) e abre a porta mágica para o Caminho das Bruxas." },
+          { id: "agatha_ep3", title: "Agatha Desde Sempre — Ep. 3: Por Muitas Milhas de Truques e Provas", year: "2024", type: "series", duration: 34, posterKey: "agatha", note: "Primeira provação na casa costeira: o coven precisa preparar um antídoto para um vinho envenenado enquanto enfrenta alucinações do passado." },
+          { id: "agatha_ep4", title: "Agatha Desde Sempre — Ep. 4: Se Não Posso Alcançar Você, Deixe Minha Canção", year: "2024", type: "series", duration: 37, posterKey: "agatha", note: "Provação musical dos anos 70: Rio Vidal se junta ao grupo e Alice quebra a maldição geracional de sua família através da Balada do Caminho das Bruxas." },
+          { id: "agatha_ep5", title: "Agatha Desde Sempre — Ep. 5: Hora Mais Escura, Desperte Seu Poder", year: "2024", type: "series", duration: 31, posterKey: "agatha", note: "Na cabana sombria dos anos 80, Agatha absorve a magia de Alice; no clímax, Teen revela sua coroa azul e sua verdadeira identidade como Billy Maximoff." },
+          { id: "agatha_ep6", title: "Agatha Desde Sempre — Ep. 6: Familiar ao Seu Lado", year: "2024", type: "series", duration: 46, posterKey: "agatha", note: "Flashback revela como a alma de Billy sobreviveu ao colapso do Hex de Westview e entrou no corpo de William Kaplan logo após o acidente de carro." },
+          { id: "agatha_ep7", title: "Agatha Desde Sempre — Ep. 7: Morte na Mão", year: "2024", type: "series", duration: 34, posterKey: "agatha", note: "A provação fora de ordem temporal de Lilia Calderu expõe que Rio Vidal é a própria Morte e culmina no sacrifício de Lilia contra as Sete de Salém." },
+          { id: "agatha_ep8", title: "Agatha Desde Sempre — Ep. 8: Siga-Me Meu Amigo / Para a Glória no Fim", year: "2024", type: "series", duration: 40, posterKey: "agatha", note: "Billy ajuda Tommy a reencarnar em um novo corpo no mundo real, enquanto Agatha enfrenta a Morte no jardim de Westview para salvar o filho de Wanda." },
+          { id: "agatha_ep9", title: "Agatha Desde Sempre — Ep. 9: Donzela Mãe Velha", year: "2024", type: "series", duration: 38, posterKey: "agatha", note: "Revela que Billy criou inconscientemente o Caminho das Bruxas usando a mesma magia do caos de Wanda; agora fantasma, Agatha parte com Billy em busca de Tommy." }
+        ]
+      },
+      {
+        act: "Ato VI",
+        title: "O Legado do Visão Branco e a Busca pela Família",
+        subtitle: "2026 • VisionQuest (Todos os 8 Episódios)",
+        items: [
+          { id: "vq_ep1", title: "VisionQuest — Ep. 1: Memórias Fantasmas", year: "2026", type: "series", duration: 44, posterKey: "visionquest", note: "Após recuperar suas memórias em Westview, o Visão Branco isola-se para processar o conflito entre a lógica da S.W.O.R.D. e sua vida ao lado de Wanda." },
+          { id: "vq_ep2", title: "VisionQuest — Ep. 2: O Navio de Teseu", year: "2026", type: "series", duration: 42, posterKey: "visionquest", note: "Visão revisita fragmentos de seu passado com os Vingadores e sente ecos residuais da magia de Wanda enquanto rastreia antigas inteligências artificiais." },
+          { id: "vq_ep3", title: "VisionQuest — Ep. 3: Protocolo Ultron", year: "2026", type: "series", duration: 43, posterKey: "visionquest", note: "O retorno de fragmentos da consciência de Ultron (James Spader) força Visão a confrontar a própria origem e o papel de Wanda em sua criação." },
+          { id: "vq_ep4", title: "VisionQuest — Ep. 4: Sintezóide", year: "2026", type: "series", duration: 41, posterKey: "visionquest", note: "Agentes governamentais tentam recuperar a arma sintezóide da S.W.O.R.D., levando Visão a criar uma nova identidade humana para sobreviver." },
+          { id: "vq_ep5", title: "VisionQuest — Ep. 5: Ecos de Westview", year: "2026", type: "series", duration: 45, posterKey: "visionquest", note: "Visão descobre anomalias residuais deixadas pelo Hex e percebe que seus filhos Billy e Tommy sobreviveram fora da realidade ilusória." },
+          { id: "vq_ep6", title: "VisionQuest — Ep. 6: A Voz da Máquina", year: "2026", type: "series", duration: 42, posterKey: "visionquest", note: "O confronto interno entre Visão, Ultron e as diretrizes de Hayward testa se o sintezóide é capaz de amar novamente sem a Joia da Mente." },
+          { id: "vq_ep7", title: "VisionQuest — Ep. 7: Convergência", year: "2026", type: "series", duration: 44, posterKey: "visionquest", note: "Os caminhos do Visão Branco e de seus filhos começam a se cruzar enquanto distorções multiversais ameaçam o tecido da realidade." },
+          { id: "vq_ep8", title: "VisionQuest — Ep. 8: Reencontro", year: "2026", type: "series", duration: 48, posterKey: "visionquest", note: "Encerra a trilogia iniciada em WandaVision, preparando o terreno emocional e cósmico para o reencontro da família Maximoff-Visão." }
+        ]
+      },
+      {
+        act: "Ato VII",
+        title: "O Retorno da Feiticeira Escarlate no Multiverso",
+        subtitle: "2026 • O desfecho e o papel decisivo de Wanda contra Victor von Doom",
+        items: [
+          { id: "w_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Com aparição confirmada: após a queda do Monte Wundagore e a jornada de seus filhos Billy e Tommy, a Feiticeira Escarlate retorna como uma das forças mais poderosas na batalha pelo Multiverso." }
+        ]
+      }
+    ];
+
+    // 3. DATA: SPIDER-MAN
+    const SPIDERMAN_DATA = [
+      {
+        act: "Ato I",
+        title: "A Trilogia de Sam Raimi (Terra-96283)",
+        subtitle: "2002 – 2007 • O Peter Parker de Tobey Maguire e a lição de 'grandes poderes'",
+        items: [
+          { id: "sm_raimi1", title: "Homem-Aranha", year: "2002", type: "movie", duration: 121, posterKey: "spiderman1", note: "A origem clássica de Peter Parker (Tobey Maguire), a morte do Tio Ben e o confronto contra Norman Osborn / Duende Verde (Willem Dafoe)." },
+          { id: "sm_raimi2", title: "Homem-Aranha 2", year: "2004", type: "movie", duration: 127, posterKey: "spiderman2", note: "Peter enfrenta a crise de identidade enquanto Otto Octavius / Doutor Octopus (Alfred Molina) perde o controle de seus tentáculos mecânicos." },
+          { id: "sm_raimi3", title: "Homem-Aranha 3", year: "2007", type: "movie", duration: 139, posterKey: "spiderman3", note: "O simbionte alienígena amplifica a sombra de Peter enquanto ele lida com o Homem-Areia (Flint Marko), Harry Osborn e Eddie Brock / Venom." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Espetacular Homem-Aranha (Terra-120703)",
+        subtitle: "2012 – 2014 • O Peter Parker de Andrew Garfield e a perda de Gwen Stacy",
+        items: [
+          { id: "sm_tasm1", title: "O Espetacular Homem-Aranha", year: "2012", type: "movie", duration: 136, posterKey: "tasm1", note: "Peter Parker (Andrew Garfield) investiga o desaparecimento de seus pais na Oscorp e enfrenta o Dr. Curt Connors / Lagarto." },
+          { id: "sm_tasm2", title: "O Espetacular Homem-Aranha 2: A Ameaça de Electro", year: "2014", type: "movie", duration: 142, posterKey: "tasm2", note: "Peter enfrenta Electro (Jamie Foxx) e Harry Osborn, culminando na trágica morte de Gwen Stacy na torre do relógio — ferida que marca sua redenção futura." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "A Chegada ao MCU e a Mentoria de Tony Stark",
+        subtitle: "2016 – 2019 • O Peter Parker de Tom Holland (Terra-616) da vizinhança ao espaço",
+        items: [
+          { id: "sm_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Tony Stark recruta o jovem Peter Parker (Tom Holland) no Queens e lhe entrega o primeiro traje tecnológico na batalha do aeroporto." },
+          { id: "sm_homecoming", title: "Homem-Aranha: De Volta ao Lar", year: "2017", type: "movie", duration: 133, posterKey: "homecoming", note: "Peter tenta provar que está pronto para ser um Vingador ao enfrentar Adrian Toomes / Abutre e recusa o traje do Aranha de Ferro no final." },
+          { id: "sm_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Peter veste a armadura Aranha de Ferro, vai ao espaço com Tony Stark e Doutor Estranho, luta em Titã e vira pó no estalo de Thanos." },
+          { id: "sm_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Retorna no Blip, protege a Manopla do Infinito na batalha final e se despede emocionalmente de seu mentor Tony Stark." },
+          { id: "sm_farfromhome", title: "Homem-Aranha: Longe de Casa", year: "2019", type: "movie", duration: 129, posterKey: "farfromhome", note: "Em viagem escolar pela Europa, Peter é enganado por Quentin Beck / Mysterio — que na cena pós-créditos revela sua identidade secreta ao mundo." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Aranhaverso Animado (Miles Morales)",
+        subtitle: "2018 – 2023 • A Teia da Vida e do Destino e os eventos canônicos",
+        items: [
+          { id: "sm_itsv", title: "Homem-Aranha no Aranhaverso", year: "2018", type: "movie", duration: 117, posterKey: "intospiderverse", note: "Miles Morales (Terra-1610) ganha poderes de aranha e se une a Peter B. Parker, Gwen Stacy e outras variantes contra o colisor multiversal do Rei do Crime." },
+          { id: "sm_atsv", title: "Homem-Aranha: Através do Aranhaverso", year: "2023", type: "movie", duration: 140, posterKey: "acrossspiderverse", note: "Miguel O'Hara (Homem-Aranha 2099) apresenta a Sociedade Aranha e os 'Eventos Canônicos', fazendo referência direta aos eventos de Doutor Estranho e Terra-199999." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "A Ruptura Multiversal e o Recomeço Solitário",
+        subtitle: "2021 – 2026 • O encontro dos três Homens-Aranha e o novo capítulo urbano",
+        items: [
+          { id: "sm_nowayhome", title: "Homem-Aranha: Sem Volta Para Casa", year: "2021", type: "movie", duration: 148, posterKey: "nowayhome", note: "O feitiço de Doutor Estranho traz vilões e os Peters de Tobey Maguire e Andrew Garfield; para salvar o universo, todos esquecem quem é Peter Parker." },
+          { id: "sm_brandnewday", title: "Homem-Aranha: Um Novo Dia", year: "2026", type: "movie", duration: 135, posterKey: "brandnewday", note: "Sozinho em Nova York com seu traje clássico costurado à mão, Peter inicia uma nova fase adulta logo antes da crise de Doutor Destino." }
+        ]
+      },
+      {
+        act: "Ato VI",
+        title: "A Confluência em Vingadores: Doutor Destino",
+        subtitle: "2026 • O encontro do Homem-Aranha com o rosto de seu antigo mentor",
+        items: [
+          { id: "sm_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "O impacto emocional máximo para Peter Parker: enfrentar Victor von Doom — um tirano multiversal que carrega exatamente o rosto de Tony Stark." }
+        ]
+      }
+    ];
+
+    // 4. DATA: X-MEN
+    const XMEN_DATA = [
+      {
+        act: "Ato I",
+        title: "A Gênese dos Mutantes e a Arma X",
+        subtitle: "1962 – 1979 • A amizade de Charles e Erik e a origem de Wolverine",
+        items: [
+          { id: "xm_firstclass", title: "X-Men: Primeira Classe", year: "2011", type: "movie", duration: 131, posterKey: "xmenfirstclass", note: "Durante a Crise dos Mísseis de Cuba em 1962, Charles Xavier e Erik Lehnsherr fundam os X-Men contra Sebastian Shaw, até a ruptura ideológica que cria Magneto." },
+          { id: "xm_origins", title: "X-Men Origens: Wolverine", year: "2009", type: "movie", duration: 107, posterKey: "xmenorigins", note: "Explora o passado de James Howlett / Logan, sua relação com Victor Creed, o projeto Arma X que fundiu Adamantium em seus ossos e a perda de suas memórias." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "A Trilogia Clássica dos X-Men",
+        subtitle: "2000 – 2006 • A Mansão Xavier, Stryker e a ascensão da Fênix",
+        items: [
+          { id: "xm_x1", title: "X-Men: O Filme", year: "2000", type: "movie", duration: 104, posterKey: "xmen1", note: "Wolverine e Vampira são acolhidos no Instituto Xavier enquanto os X-Men impedem o plano de Magneto na Estátua da Liberdade." },
+          { id: "xm_x2", title: "X-Men 2", year: "2003", type: "movie", duration: 134, posterKey: "xmen2", note: "William Stryker invade a Mansão Xavier e força X-Men e Magneto a uma aliança; termina com o sacrifício de Jean Grey no Lago Alkali." },
+          { id: "xm_x3", title: "X-Men: O Confronto Final", year: "2006", type: "movie", duration: 104, posterKey: "xmen3", note: "Uma 'cura' mutante divide a comunidade enquanto Jean Grey retorna dominada pela entidade Fênix, levando ao confronto na Ilha de Alcatraz." },
+          { id: "xm_wolverine", title: "Wolverine: Imortal", year: "2013", type: "movie", duration: 126, posterKey: "thewolverine", note: "Atormentado pela morte de Jean Grey, Logan viaja ao Japão para enfrentar o Samurai de Prata; na cena pós-créditos, Xavier e Magneto o alertam sobre os Sentinelas." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "A Reescrita da Linha do Tempo",
+        subtitle: "2014 – 2019 • Dias de Um Futuro Esquecido e a nova linha temporal (1973–1992)",
+        items: [
+          { id: "xm_dofp", title: "X-Men: Dias de Um Futuro Esquecido", year: "2014", type: "movie", duration: 132, posterKey: "dofp", note: "Em um futuro apocalíptico dominado pelos Sentinelas, Kitty Pryde envia a mente de Wolverine para 1973, apagando a linha do tempo sombria e salvando os X-Men." },
+          { id: "xm_apocalypse", title: "X-Men: Apocalipse", year: "2016", type: "movie", duration: 144, posterKey: "xmenapocalypse", note: "Em 1983 na nova linha temporal, o primeiro mutante En Sabah Nur desperta no Egito e recruta Quatro Cavaleiros, exigindo o despertar do poder da Fênix de Jean Grey." },
+          { id: "xm_darkphoenix", title: "X-Men: Fênix Negra", year: "2019", type: "movie", duration: 113, posterKey: "xmendarkphoenix", note: "Em 1992, uma força cósmica atinge Jean Grey no espaço, levando os X-Men a enfrentar a alienígena Vuk e encerrando a saga principal da Fox." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "Os Novos Mutantes e o Crepúsculo de Logan",
+        subtitle: "2017 – 2020 • O terror juvenil e o adeus crepuscular da Terra-10005",
+        items: [
+          { id: "xm_newmutants", title: "Os Novos Mutantes", year: "2020", type: "movie", duration: 94, posterKey: "newmutants", note: "Cinco jovens mutantes (Magia, Lupina, Míssil, Mancha Solar e Miragem) descobrem suas habilidades presos em uma instalação secreta ligada à Corporação Essex." },
+          { id: "xm_logan", title: "Logan", year: "2017", type: "movie", duration: 137, posterKey: "logan", note: "Em 2029, um Wolverine envelhecido cuida de um debilitado Charles Xavier na fronteira mexicana e protege a jovem clone Laura / X-23 — tornando-se o 'Ser Âncora' da Terra-10005." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "A Era Deadpool e a Conexão com a AVT",
+        subtitle: "2016 – 2024 • O mercenário tagarela salva a Terra-10005 e abre as portas do MCU",
+        items: [
+          { id: "xm_dp1", title: "Deadpool", year: "2016", type: "movie", duration: 108, posterKey: "deadpool1", note: "Wade Wilson passa pelo experimento de Ajax para curar seu câncer, ganha fator de cura acelerado e cruza caminho com Colossus e Míssil Adolescente Megassônico." },
+          { id: "xm_dp2", title: "Deadpool 2", year: "2018", type: "movie", duration: 119, posterKey: "deadpool2", note: "Wade forma a X-Force para proteger Russell do viajante temporal Cable e usa o dispositivo de viagem no tempo para consertar a linha do tempo na cena pós-créditos." },
+          { id: "xm_dp3", title: "Deadpool & Wolverine", year: "2024", type: "movie", duration: 128, posterKey: "deadpool3", note: "Com a morte de Logan ameaçando apagar a Terra-10005, Deadpool recruta uma variante do Wolverine, atravessa o Vazio da AVT e preserva o universo mutante." }
+        ]
+      },
+      {
+        act: "Ato VI",
+        title: "Os X-Men na Guerra Multiversal do MCU",
+        subtitle: "2023 – 2026 • Da cena pós-créditos de As Marvels ao choque contra Doutor Destino",
+        items: [
+          { id: "xm_themarvels", title: "As Marvels (Cena Pós-Créditos)", year: "2023", type: "special", duration: 5, posterKey: "themarvels", note: "Monica Rambeau acorda na enfermaria da Mansão Xavier ao lado de Hank McCoy / Fera (Kelsey Grammer) e Maria Rambeau / Binária." },
+          { id: "xm_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "O elenco clássico dos X-Men (Charles Xavier, Magneto, Ciclope, Fera, Mística e Noturno) entra oficialmente na batalha do MCU contra Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 5. DATA: GUARDIANS OF THE GALAXY
+    const GUARDIANS_DATA = [
+      {
+        act: "Ato I",
+        title: "Os Desajustados da Galáxia e a Joia do Poder",
+        subtitle: "2014 • Como Peter Quill, Gamora, Drax, Rocket e Groot se tornaram uma família",
+        items: [
+          { id: "gg_vol1", title: "Guardiões da Galáxia", year: "2014", type: "movie", duration: 121, posterKey: "gotg1", note: "Peter Quill rouba o Orbe em Morag e se une a Gamora, Drax, Rocket e Groot para impedir Ronan, o Acusador, de destruir Xandar com a Joia do Poder." },
+          { id: "gg_groot_s1_1", title: "Eu Sou Groot — T1 Ep. 1: Os Primeiros Passos de Groot", year: "2022", type: "special", duration: 4, posterKey: "iamgroot1", note: "Ainda dando seus primeiros passos fora do vaso, o Bebê Groot descobre que não é o único ser crescendo a bordo da nave." },
+          { id: "gg_groot_s1_2", title: "Eu Sou Groot — T1 Ep. 2: O Pequeno Cara", year: "2022", type: "special", duration: 4, posterKey: "iamgroot1", note: "Durante uma parada em um planeta rochoso, Groot acidentalmente se torna o 'deus' gigantesco de uma minúscula civilização azul." },
+          { id: "gg_groot_s1_3", title: "Eu Sou Groot — T1 Ep. 3: A Investigação de Groot", year: "2022", type: "special", duration: 4, posterKey: "iamgroot1", note: "Groot segue pegadas misteriosas pelos corredores da nave e acaba travando uma batalha de dança contra um metamorfo." },
+          { id: "gg_groot_s1_4", title: "Eu Sou Groot — T1 Ep. 4: Groot Toma Banho", year: "2022", type: "special", duration: 4, posterKey: "iamgroot1", note: "Ao mergulhar em uma poça de lama alienígena, Groot descobre que suas folhas crescem em diferentes estilos de penteado." },
+          { id: "gg_groot_s1_5", title: "Eu Sou Groot — T1 Ep. 5: Obra-Prima", year: "2022", type: "special", duration: 4, posterKey: "iamgroot1", note: "Groot tenta pintar um retrato da família dos Guardiões usando materiais improvisados da nave — causando uma explosão que Rocket precisa conter." },
+          { id: "gg_groot_s2_1", title: "Eu Sou Groot — T2 Ep. 1: Você é o Groot?", year: "2023", type: "special", duration: 4, posterKey: "iamgroot2", note: "Explorando um planeta vizinho, Groot encontra um ovo misterioso em um ninho e tenta cuidar do filhote recém-nascido." },
+          { id: "gg_groot_s2_2", title: "Eu Sou Groot — T2 Ep. 2: Groot Fareja", year: "2023", type: "special", duration: 4, posterKey: "iamgroot2", note: "Groot ganha um nariz temporário e experimenta pela primeira vez todos os cheiros (bons e terríveis) da nave." },
+          { id: "gg_groot_s2_3", title: "Eu Sou Groot — T2 Ep. 3: Dia de Neve do Groot", year: "2023", type: "special", duration: 4, posterKey: "iamgroot2", note: "Em um planeta gelado, Groot constrói um boneco de neve robótico que acaba saindo de controle." },
+          { id: "gg_groot_s2_4", title: "Eu Sou Groot — T2 Ep. 4: O Doce Sabor do Groot", year: "2023", type: "special", duration: 4, posterKey: "iamgroot2", note: "Groot vasculha a nave atrás de moedas galácticas para comprar um sorvete em uma nave-sorveteria espacial." },
+          { id: "gg_groot_s2_5", title: "Eu Sou Groot — T2 Ep. 5: Groot e a Grande Profecia", year: "2023", type: "special", duration: 4, posterKey: "iamgroot2", note: "Sob o olhar atento do Vigia (Uatu), Groot entra em um templo antigo onde uma profecia sobre a semente sagrada está prestes a se cumprir." },
+          { id: "gg_vol2", title: "Guardiões da Galáxia Vol. 2", year: "2017", type: "movie", duration: 136, posterKey: "gotg2", note: "Peter conhece seu pai biológico Ego (um Celestial), Mantis e Nebulosa se juntam ao grupo, e Yondu se sacrifica para salvar seu filho adotivo." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Encontro com Thor e a Guerra Contra Thanos",
+        subtitle: "2018 – 2019 • Vormir, o Estalo e a nova Gamora de 2014",
+        items: [
+          { id: "gg_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Os Guardiões resgatam Thor no espaço; Thanos sacrifica Gamora em Vormir pela Joia da Alma e dizima toda a equipe — deixando apenas Rocket e Nebulosa vivos." },
+          { id: "gg_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Rocket e Nebulosa ajudam no Assalto no Tempo; o grupo retorna no Blip, reencontra uma Gamora variante de 2014 e parte pelo espaço com Thor." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "Os Asgardianos da Galáxia e Luganenhum",
+        subtitle: "2022 • A despedida de Thor e o especial de Natal de Mantis e Drax",
+        items: [
+          { id: "gg_thor4", title: "Thor: Amor e Trovão", year: "2022", type: "movie", duration: 119, posterKey: "thor4", note: "No prólogo do filme, os Guardiões lutam ao lado de Thor em Indigarr antes de seguirem seus próprios caminhos rumo a Luganenhum." },
+          { id: "gg_holiday", title: "Guardiões da Galáxia: Especial de Festas", year: "2022", type: "special", duration: 42, posterKey: "gotgholiday", note: "Para animar Peter Quill no Natal, Drax e Mantis vão à Terra sequestrar Kevin Bacon — e Mantis revela a Peter que eles são meio-irmãos." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Passado de Rocket e a Nova Formação",
+        subtitle: "2023 • O emocionante desfecho da trilogia de James Gunn",
+        items: [
+          { id: "gg_vol3", title: "Guardiões da Galáxia Vol. 3", year: "2023", type: "movie", duration: 150, posterKey: "gotg3", note: "A equipe enfrenta o Alto Evolucionário para salvar a vida de Rocket; Peter Quill retorna à Terra para reencontrar seu avô e Rocket assume a liderança dos Novos Guardiões (Groot, Kraglin, Cosmo, Adam Warlock e Phyla)." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "O Retorno do Lendário Senhor das Estrelas",
+        subtitle: "2026 • De volta à Terra no momento da chegada do Doutor Destino",
+        items: [
+          { id: "gg_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Já vivendo na Terra após Vol. 3, Peter Quill e o legado cósmico dos Guardiões se cruzam com os Vingadores na crise multiversal de Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 6. DATA: IRON MAN (TONY STARK)
+    const IRONMAN_DATA = [
+      {
+        act: "Ato I",
+        title: "Eu Sou o Homem de Ferro",
+        subtitle: "2008 – 2010 • A caverna no Afeganistão, a Mark I e a Iniciativa Vingadores",
+        items: [
+          { id: "im_1", title: "Homem de Ferro", year: "2008", type: "movie", duration: 126, posterKey: "ironman1", note: "Sequestrado pelos Dez Anéis, Tony Stark constrói o reator Arc e a armadura Mark I, derrota Obadiah Stane e revela sua identidade ao mundo — inaugurando o MCU." },
+          { id: "im_2", title: "Homem de Ferro 2", year: "2010", type: "movie", duration: 124, posterKey: "ironman2", note: "Envenenado pelo paládio de seu reator, Tony sintetiza um novo elemento deixado por Howard Stark, enfrenta Ivan Vanko / Chicote Negro e apresenta James Rhodes como Máquina de Combate." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "A Batalha de Nova York e a Legião de Ferro",
+        subtitle: "2012 – 2015 • O trauma do buraco de minhoca e a criação de Ultron",
+        items: [
+          { id: "im_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Tony entra em atrito com Steve Rogers, mas arrisca a própria vida levando o míssil nuclear através do portal Chitauri sobre Nova York." },
+          { id: "im_3", title: "Homem de Ferro 3", year: "2013", type: "movie", duration: 130, posterKey: "ironman3", note: "Sofrendo de ataques de pânico após Nova York, Tony enfrenta Aldrich Killian e o falso Mandarim (Trevor Slattery), destruindo suas armaduras para provar que ele é o herói." },
+          { id: "im_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Obcecado em proteger a Terra de uma nova invasão alienígena, Tony cria a inteligência artificial Ultron — gerando a queda de Sokovia e o nascimento do Visão." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "Os Tratados de Sokovia e o Novo Mentor",
+        subtitle: "2016 – 2017 • O rompimento com Steve Rogers e a mentoria de Peter Parker",
+        items: [
+          { id: "im_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Movido pela culpa, Tony apoia o controle da ONU sobre os Vingadores, recruta Peter Parker e descobre que Bucky Barnes assassinou seus pais sob controle da HYDRA." },
+          { id: "im_homecoming", title: "Homem-Aranha: De Volta ao Lar", year: "2017", type: "movie", duration: 133, posterKey: "homecoming", note: "Como mentor exigente, Tony confisca o traje tecnológico de Peter após o incidente na balsa para ensiná-lo a ser um herói sem depender da armadura." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Sacrifício Supremo pelo Universo",
+        subtitle: "2018 – 2019 • O duelo contra Thanos em Titã e o estalo da Mark LXXXV",
+        items: [
+          { id: "im_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Com a armadura nanotecnológica Mark L, Tony luta no espaço em Titã e é o único herói a fazer Thanos sangrar antes de perder Peter Parker no Estalo." },
+          { id: "im_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Pai de Morgan Stark, Tony resolve a equação da viagem no tempo, reconcilia-se com Steve Rogers e usa as Joias do Infinito com sua Mark LXXXV para derrotar Thanos." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "O Legado das Armaduras, Invasão Skrull e o Rosto de Destino",
+        subtitle: "2023 – 2026 • Rhodes, Riri Williams, Trevor Slattery e a chegada de Victor von Doom",
+        items: [
+          { id: "im_secretinvasion", title: "Invasão Secreta (Série Completa)", year: "2023", type: "series", duration: 265, posterKey: "secretinvasion", note: "Revela o choque pós-Guerra Civil: James Rhodes (Máquina de Combate) havia sido sequestrado e substituído por uma Skrull antes mesmo da morte de Tony Stark." },
+          { id: "im_ironheart", title: "Coração de Ferro — Ironheart (Série Completa)", year: "2025", type: "series", duration: 270, posterKey: "ironheart", note: "Após os eventos de Wakanda Para Sempre, a jovem gênio Riri Williams constrói sua própria armadura inspirada no legado tecnológico de Tony Stark." },
+          { id: "im_wonderman", title: "Magnum — Wonder Man (Série Completa)", year: "2026", type: "series", duration: 280, posterKey: "wonderman", note: "Traz de volta Trevor Slattery (o 'Mandarim' de Homem de Ferro 3) em Hollywood ao lado de Simon Williams, conectando o legado da era Stark ao novo MCU." },
+          { id: "im_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "O retorno histórico de Robert Downey Jr. ao MCU — agora não como o herói Tony Stark, mas como Victor von Doom, a maior ameaça do Multiverso." }
+        ]
+      }
+    ];
+
+    // 7. DATA: CAPTAIN AMERICA (STEVE ROGERS & SAM WILSON)
+    const CAPTAINAMERICA_DATA = [
+      {
+        act: "Ato I",
+        title: "O Primeiro Vingador e a Fundação da S.H.I.E.L.D.",
+        subtitle: "1943 – 1947 • Steve Rogers, Peggy Carter e Howard Stark",
+        items: [
+          { id: "ca_firstavenger", title: "Capitão América: O Primeiro Vingador", year: "2011", type: "movie", duration: 124, posterKey: "cap1", note: "O jovem Steve Rogers recebe o Soro do Supersoldado, lidera o Comando Selvagem contra o Caveira Vermelha e o Tesseract, e cai no gelo do Ártico em 1945." },
+          { id: "ca_oneshot", title: "Marvel One-Shot: Agente Carter", year: "2013", type: "special", duration: 15, posterKey: "oneshot_agentcarter", note: "Um ano após o desaparecimento de Steve, Peggy Carter recupera o misterioso soro Zodíaco sozinha e é convidada por Howard Stark para cofundar a S.H.I.E.L.D." },
+          { id: "ca_ac1", title: "Agente Carter — Temporada 1 (8 Episódios)", year: "2015", type: "series", duration: 340, posterKey: "agentcarter1", note: "Em 1946, Peggy trabalha secretamente ao lado de Edwin Jarvis para limpar o nome de Howard Stark e impedir a organização Leviathan em Nova York." },
+          { id: "ca_ac2", title: "Agente Carter — Temporada 2 (10 Episódios)", year: "2016", type: "series", duration: 420, posterKey: "agentcarter2", note: "Em 1947, Peggy viaja para Los Angeles para investigar o Conselho dos Nove e a perigosa Matéria Zero antes da consolidação definitiva da S.H.I.E.L.D." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Homem Fora do Tempo e a Queda da HYDRA",
+        subtitle: "2012 – 2016 • O despertar, Bucky Barnes e o cisma dos Vingadores",
+        items: [
+          { id: "ca_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Desperto 70 anos no futuro, Steve Rogers assume a liderança tática dos Vingadores durante a invasão Chitauri em Nova York." },
+          { id: "ca_wintersoldier", title: "Capitão América 2: O Soldado Invernal", year: "2014", type: "movie", duration: 136, posterKey: "cap2", note: "Steve conhece Sam Wilson (Falcão), descobre que a HYDRA se infiltrou dentro da S.H.I.E.L.D. e enfrenta seu melhor amigo Bucky Barnes transformado no Soldado Invernal." },
+          { id: "ca_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Steve lidera os Vingadores na queda da base do Barão Strucker e forma a nova equipe no Complexo ao lado de Natasha, Sam, Wanda e Visão." },
+          { id: "ca_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Recusando os Tratados de Sokovia para proteger Bucky Barnes da armadilha do Barão Zemo, Steve enfrenta Tony Stark na Sibéria e abandona o escudo." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "O Nômade, o Mjolnir e a Entrega do Escudo",
+        subtitle: "2018 – 2023 • A batalha de Wakanda e o encerramento da jornada de Steve Rogers",
+        items: [
+          { id: "ca_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Com barba e escudos wakandanos, Steve lidera a defesa de Wakanda contra o exército de Thanos e testemunha Bucky e Sam virarem pó." },
+          { id: "ca_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Digno de erguer o Mjolnir contra Thanos, Steve devolve as Joias do Infinito no tempo, vive sua vida ao lado de Peggy Carter e entrega o escudo oficial a Sam Wilson." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Novo Capitão América e o Adamantium",
+        subtitle: "2024 – 2026 • Sam Wilson assume o manto e enfrenta o Hulk Vermelho",
+        items: [
+          { id: "ca_tfatws", title: "Falcão e o Soldado Invernal (6 Episódios)", year: "2021", type: "series", duration: 310, posterKey: "tfatws", note: "Sam Wilson e Bucky Barnes enfrentam os Apátridas, o governo impõe John Walker como substituto, e Sam finalmente aceita o legado criando seu traje wakandano de Capitão América." },
+          { id: "ca_eternals", title: "Eternos (Prelúdio Geopolítico de Tiamut)", year: "2021", type: "movie", duration: 156, posterKey: "eternals", note: "Ao impedir o Despertar, os Eternos petrificam o Celestial Tiamut no Oceano Índico — ilha de onde será extraído o Adamantium que desencadeia a crise mundial de Admirável Mundo Novo." },
+          { id: "ca_cap4", title: "Capitão América: Admirável Mundo Novo", year: "2025", type: "movie", duration: 118, posterKey: "cap4", note: "Sam Wilson investiga uma conspiração internacional orquestrada por Samuel Sterns (O Líder) envolvendo o Adamantium da Ilha Tiamut e enfrenta o Presidente Thaddeus Ross como Hulk Vermelho." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "Os Novos Vingadores e o Doutor Destino",
+        subtitle: "2025 – 2026 • A disputa pelo nome dos Vingadores e a ameaça de Victor von Doom",
+        items: [
+          { id: "ca_thunderbolts", title: "Thunderbolts*", year: "2025", type: "movie", duration: 126, posterKey: "thunderbolts", note: "Enquanto Sam Wilson reorganiza os Vingadores oficiais, Bucky Barnes e Yelena Belova formam a equipe paralela dos 'Novos Vingadores' na antiga Torre." },
+          { id: "ca_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Sam Wilson lidera os Vingadores na linha de frente contra Victor von Doom — confrontando um inimigo com o rosto de seu antigo aliado Tony Stark." }
+        ]
+      }
+    ];
+
+    // 8. DATA: THOR
+    const THOR_DATA = [
+      {
+        act: "Ato I",
+        title: "O Banimento de Asgard e a Descoberta da Dignidade",
+        subtitle: "2011 – 2012 • O Mjolnir no Novo México e o confronto com Loki em Nova York",
+        items: [
+          { id: "th_1", title: "Thor", year: "2011", type: "movie", duration: 115, posterKey: "thor1", note: "Arrogante, Thor é banido à Terra por Odin sem seus poderes, apaixona-se por Jane Foster, aprende humildade ao enfrentar o Destruidor e se torna digno do Mjolnir." },
+          { id: "th_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Thor desce à Terra usando magia negra de Odin para capturar Loki e o Tesseract, unindo-se aos Vingadores para salvar Nova York." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "A Convergência, o Éter e a Visão das Joias",
+        subtitle: "2013 – 2015 • A morte de Frigga e a busca pelas Joias do Infinito",
+        items: [
+          { id: "th_2", title: "Thor: O Mundo Sombrio", year: "2013", type: "movie", duration: 112, posterKey: "thor2", note: "Malekith e os Elfos Negros atacam Asgard atrás do Éter (Joia da Realidade); Thor perde sua mãe Frigga, recusa o trono de Odin e Loki assume secretamente o disfarce do pai." },
+          { id: "th_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Após uma visão provocada por Wanda, Thor ativa o nascimento do Visão com seus raios e parte pelo cosmos para investigar quem está manipulando as Joias do Infinito." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "O Ragnarok e o Deus do Trovão Sem Martelo",
+        subtitle: "2017 • Hela, Sakaar e a destruição de Asgard",
+        items: [
+          { id: "th_3", title: "Thor: Ragnarok", year: "2017", type: "movie", duration: 130, posterKey: "thor3", note: "Após a morte de Odin, Hela destrói o Mjolnir; preso em Sakaar, Thor reencontra Hulk e Valquíria, descobre que seu poder vem de dentro dele e evacua o povo asgardiano." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "A Forja da Rompe-Tormentas e o Luto de Nova Asgard",
+        subtitle: "2018 – 2019 • A perda de Loki e Heimdall e o golpe tardio em Thanos",
+        items: [
+          { id: "th_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Thanos assassina Heimdall e Loki diante de Thor; movido pela vingança, Thor forja a Rompe-Tormentas em Nidavellir, mas falha em mirar na cabeça de Thanos em Wakanda." },
+          { id: "th_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Deprimido em Nova Asgard, Thor reencontra sua mãe Frigga em 2013, recupera o Mjolnir, empunha os dois martelos na batalha final e deixa o trono com Valquíria." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "A Poderosa Thor, Love e o Retorno aos Vingadores",
+        subtitle: "2022 – 2026 • Gorr, a Eternidade e a reunião em Vingadores: Doutor Destino",
+        items: [
+          { id: "th_4", title: "Thor: Amor e Trovão", year: "2022", type: "movie", duration: 119, posterKey: "thor4", note: "Thor enfrenta Gorr, o Carniceiro dos Deuses, reencontra Jane Foster empunhando o Mjolnir reconstruído como a Poderosa Thor e adota Love, a filha de Gorr." },
+          { id: "th_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Como um dos Vingadores originais sobreviventes, Thor retorna à linha de frente na batalha multiversal contra Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 9. DATA: HULK (MCU)
+    const HULK_DATA = [
+      {
+        act: "Ato I",
+        title: "A Radiação Gama e o Abominável no Harlem",
+        subtitle: "2008 • A perseguição do General Ross e a origem de Bruce Banner no MCU",
+        items: [
+          { id: "hk_2008", title: "O Incrível Hulk", year: "2008", type: "movie", duration: 112, posterKey: "hulk2008", note: "Fugindo no Brasil (Rocinha) após o experimento gama, Bruce Banner retorna aos EUA, reencontra Betty Ross e derrota Emil Blonsky / Abominável no Harlem — enquanto Samuel Sterns é contaminado pelo sangue gama." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "Estou Sempre Com Raiva",
+        subtitle: "2012 – 2013 • A entrada nos Vingadores e a terapia com Tony Stark",
+        items: [
+          { id: "hk_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Recrutado por Natasha Romanoff em Calcutá, Bruce aprende a canalizar sua transformação em Nova York para deter o Leviatã e humilhar Loki na Torre Stark." },
+          { id: "hk_im3", title: "Homem de Ferro 3 (Cena Pós-Créditos)", year: "2013", type: "special", duration: 4, posterKey: "ironman3", note: "Revela que toda a narração do filme foi Tony Stark desabafando seus traumas para Bruce Banner, que acabou dormindo logo no início da sessão." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "A Hulkbuster e o Exílio em Sakaar",
+        subtitle: "2015 – 2017 • De Joanesburgo ao campeonato de gladiadores do Grão-Mestre",
+        items: [
+          { id: "hk_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Enfeitiçado por Wanda, Hulk devasta Joanesburgo até ser detido pela armadura Hulkbuster de Tony; após Sokovia, ele parte sozinho no Quinjet rumo ao espaço." },
+          { id: "hk_thor3", title: "Thor: Ragnarok", year: "2017", type: "movie", duration: 130, posterKey: "thor3", note: "Preso na forma do Hulk por dois anos como campeão da arena de Sakaar, Bruce desperta ao ouvir a gravação de Natasha e se transforma novamente para derrotar Fenris em Asgard." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Professor Hulk e o Estalo que Trouxe Todos de Volta",
+        subtitle: "2018 – 2019 • A fusão entre cérebro e força e a Manopla Nano",
+        items: [
+          { id: "hk_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Espancado por Thanos na nave asgardiana, Hulk se recusa a sair na Terra, obrigando Bruce Banner a pilotar a armadura Hulkbuster na batalha de Wakanda." },
+          { id: "hk_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Após 18 meses no laboratório gama, Bruce funde sua mente ao corpo do Hulk e usa a Manopla Nano para reverter o Estalo de Thanos, queimando o braço direito." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "Os Dez Anéis, o Treinamento de Jennifer Walters e Skaar",
+        subtitle: "2021 – 2022 • O braço curado e a expansão da família gama",
+        items: [
+          { id: "hk_shangchi", title: "Shang-Chi e a Lenda dos Dez Anéis (Cena Pós-Créditos)", year: "2021", type: "special", duration: 5, posterKey: "shangchi", note: "Ainda com o braço na tipoia (temporariamente humano), Bruce Banner analisa o sinal misterioso emitido pelos Dez Anéis ao lado de Wong e Carol Danvers." },
+          { id: "hk_shehulk1", title: "Mulher-Hulk: Defensora de Heróis — Ep. 1: Uma Quantidade Normal de Raiva", year: "2022", type: "series", duration: 38, posterKey: "shehulk", note: "Após um acidente de carro causado por uma nave sakaariana, o sangue de Bruce contamina sua prima Jennifer Walters; Bruce a treina no México e usa o sangue dela para curar completamente seu braço." },
+          { id: "hk_shehulk2", title: "Mulher-Hulk: Defensora de Heróis — Ep. 2: Super-Humana Legal", year: "2022", type: "series", duration: 31, posterKey: "shehulk", note: "Por videochamada a bordo da nave sakaariana rumo ao espaço, Bruce dá sua bênção para Jennifer defender Emil Blonsky (o Abominável de O Incrível Hulk)." },
+          { id: "hk_shehulk3", title: "Mulher-Hulk: Defensora de Heróis — Ep. 3: O Povo Contra Emil Blonsky", year: "2022", type: "series", duration: 33, posterKey: "shehulk", note: "Conclui a audiência de condicional de Emil Blonsky (Tim Roth), revelando como o vilão de 2008 recuperou o controle sobre sua forma de Abominável." },
+          { id: "hk_shehulk7", title: "Mulher-Hulk: Defensora de Heróis — Ep. 7: O Retiro", year: "2022", type: "series", duration: 33, posterKey: "shehulk", note: "Apresenta o retiro espiritual Summer Twilights liderado por Emil Blonsky, conectando os vilões menores que tentavam roubar o sangue gama de Jennifer." },
+          { id: "hk_shehulk9", title: "Mulher-Hulk: Defensora de Heróis — Ep. 9: De Quem É Esse Programa?", year: "2022", type: "series", duration: 35, posterKey: "shehulk", note: "Bruce retorna de Sakaar no churrasco da família Walters e apresenta seu filho sakaariano Skaar antes de os eventos da série serem reescritos com K.E.V.I.N." }
+        ]
+      },
+      {
+        act: "Ato VI",
+        title: "O Legado de 2008 e a Guerra Multiversal",
+        subtitle: "2025 – 2026 • O retorno de Betty Ross, Samuel Sterns e o Hulk Vermelho",
+        items: [
+          { id: "hk_cap4", title: "Capitão América: Admirável Mundo Novo", year: "2025", type: "movie", duration: 118, posterKey: "cap4", note: "Fecha diretamente as pontas soltas de O Incrível Hulk (2008): traz de volta Betty Ross (Liv Tyler), Samuel Sterns / O Líder (Tim Blake Nelson) e transforma Thaddeus Ross no Hulk Vermelho." },
+          { id: "hk_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Bruce Banner retorna ao lado dos Vingadores para enfrentar a crise multiversal desencadeada por Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 10. DATA: BLACK WIDOW (NATASHA ROMANOFF & YELENA BELOVA)
+    const BLACKWIDOW_DATA = [
+      {
+        act: "Ato I",
+        title: "A Sala Vermelha e a Infiltração nas Indústrias Stark",
+        subtitle: "2010 – 2012 • De agente dupla da S.H.I.E.L.D. a fundadora dos Vingadores",
+        items: [
+          { id: "bw_im2", title: "Homem de Ferro 2", year: "2010", type: "movie", duration: 124, posterKey: "ironman2", note: "Sob o disfarce de 'Natalie Rushman', Natasha Romanoff avalia Tony Stark a mando de Nick Fury e invade a Hammer Industries com acrobacias icônicas." },
+          { id: "bw_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Recruta Bruce Banner, engana Loki para descobrir seu plano com o Hulk e fecha o portal Chitauri usando o cetro no topo da Torre Stark." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "A Queda da S.H.I.E.L.D. e a Família de Ohio",
+        subtitle: "2014 – 2016 • O vazamento dos arquivos da HYDRA e a destruição da Sala Vermelha",
+        items: [
+          { id: "bw_cap2", title: "Capitão América 2: O Soldado Invernal", year: "2014", type: "movie", duration: 136, posterKey: "cap2", note: "Ao lado de Steve Rogers, Natasha expõe todos os segredos da HYDRA e da S.H.I.E.L.D. na internet, abrindo mão do próprio anonimato." },
+          { id: "bw_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Enfrenta seus traumas da Sala Vermelha provocados por Wanda, cria um vínculo profundo com Bruce Banner e ajuda a treinar a nova equipe de Vingadores." },
+          { id: "bw_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Apoia inicialmente os Tratados de Sokovia ao lado de Tony, mas trai o grupo no aeroporto para permitir que Steve e Bucky escapem." },
+          { id: "bw_solo", title: "Viúva Negra", year: "2021", type: "movie", duration: 134, posterKey: "blackwidow", note: "Fugitiva após Guerra Civil, Natasha reencontra sua 'irmã' Yelena Belova, Alexei Shostakov (Guardião Vermelho) e Melina para destruir a Sala Vermelha de Dreykov." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "O Sacrifício em Vormir",
+        subtitle: "2018 – 2019 • O preço da Joia da Alma",
+        items: [
+          { id: "bw_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Atuando na clandestinidade com Steve Rogers e Sam Wilson, Natasha luta ao lado de Okoye e Wanda contra a Ordem Negra em Wakanda." },
+          { id: "bw_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Mantendo os Vingadores unidos durante os cinco anos do Blip, Natasha se sacrifica em Vormir diante de Clint Barton para garantir a Joia da Alma." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Legado de Yelena Belova e os Novos Vingadores",
+        subtitle: "2021 – 2026 • De alvo de Valentina Allegra de Fontaine à liderança",
+        items: [
+          { id: "bw_hawkeye", title: "Gavião Arqueiro (Episódios 4, 5 e 6)", year: "2021", type: "series", duration: 155, posterKey: "hawkeye", note: "Contratada por Valentina (a mando de Eleanor Bishop) para matar Clint Barton, Yelena descobre a verdade sobre o sacrifício de Natasha e perdoa o amigo da irmã." },
+          { id: "bw_thunderbolts", title: "Thunderbolts*", year: "2025", type: "movie", duration: 126, posterKey: "thunderbolts", note: "Yelena Belova e o Guardião Vermelho assumem o protagonismo ao lado de Bucky Barnes e do Sentinela, fundando a equipe dos 'Novos Vingadores'." },
+          { id: "bw_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Yelena Belova e Alexei Shostakov representam o legado da Viúva Negra na linha de frente contra Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 11. DATA: BLACK PANTHER (T'CHALLA & SHURI)
+    const BLACKPANTHER_DATA = [
+      {
+        act: "Ato I",
+        title: "A História Oculta de Wakanda e os Cães de Guerra",
+        subtitle: "Séculos Passados – 2016 • A defesa secreta do Vibranium e a morte de T'Chaka",
+        items: [
+          { id: "bp_eyes", title: "Olhos de Wakanda (4 Episódios)", year: "2025", type: "series", duration: 120, posterKey: "eyesofwakanda", note: "Acompanha os guerreiros Hatut Zeraze ao longo da história mundial em missões secretas para recuperar artefatos de Vibranium roubados de Wakanda." },
+          { id: "bp_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Após o atentado em Viena matar o Rei T'Chaka, T'Challa veste o manto do Pantera Negra buscando vingança contra Bucky, mas descobre a manipulação de Zemo e escolhe a justiça." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Rei de Wakanda e o Desafio de Killmonger",
+        subtitle: "2018 • A abertura de Wakanda para o mundo",
+        items: [
+          { id: "bp_solo", title: "Pantera Negra", year: "2018", type: "movie", duration: 134, posterKey: "blackpanther1", note: "Coroado rei, T'Challa enfrenta seu primo Erik Killmonger pelo trono de Wakanda e decide encerrar séculos de isolacionismo compartilhando a tecnologia do Vibranium." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "Wakanda Para Sempre na Guerra do Infinito",
+        subtitle: "2018 – 2019 • O campo de batalha da Joia da Mente e o retorno no Blip",
+        items: [
+          { id: "bp_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "T'Challa abre as fronteiras de Wakanda para proteger Visão e lidera os exércitos das tribos antes de desaparecer no Estalo ao lado de Shuri." },
+          { id: "bp_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "T'Challa, Shuri e Okoye são os primeiros heróis a emergir dos portais de Doutor Estranho na batalha final contra Thanos." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "O Reino de Shuri, Talokan e o Futuro de Toussaint",
+        subtitle: "2022 – 2026 • O luto pela perda de T'Challa e a guerra com Namor",
+        items: [
+          { id: "bp_wakanda2", title: "Pantera Negra: Wakanda Para Sempre", year: "2022", type: "movie", duration: 161, posterKey: "wakanda2", note: "Após a morte de T'Challa e da Rainha Ramonda, Shuri sintetiza uma nova Erva Coração, assume o manto da Pantera Negra contra Namor de Talokan e conhece seu sobrinho Toussaint." },
+          { id: "bp_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Shuri (Pantera Negra) e M'Baku lideram as forças de Wakanda na aliança global e multiversal contra Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 12. DATA: CAPTAIN MARVEL (CAROL DANVERS & THE MARVELS)
+    const CAPTAINMARVEL_DATA = [
+      {
+        act: "Ato I",
+        title: "Vers, o Tesseract e a Guerra Kree-Skrull",
+        subtitle: "1995 • A pilota da Força Aérea que absorveu o poder da Joia do Espaço",
+        items: [
+          { id: "cm_solo", title: "Capitã Marvel", year: "2019", type: "movie", duration: 123, posterKey: "captainmarvel", note: "Em 1995, a guerreira Kree Vers recupera suas memórias humanas como Carol Danvers, descobre que os Skrulls são refugiados perseguidos e inspira Nick Fury a criar a Iniciativa Vingadores." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Retorno à Terra e a Chegada de Thanos",
+        subtitle: "2019 • O resgate de Tony Stark e o duelo contra o Santuário II",
+        items: [
+          { id: "cm_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Chamada pelo pager de Nick Fury, Carol resgata Tony Stark e Nebulosa no espaço e retorna na batalha final para destruir a nave de Thanos." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "Os Braceletes Quânticos e a Infiltração Skrull",
+        subtitle: "2021 – 2025 • Monica Rambeau, Kamala Khan e a estação S.A.B.E.R.",
+        items: [
+          { id: "cm_wandavision", title: "WandaVision (Arco de Monica Rambeau)", year: "2021", type: "series", duration: 115, posterKey: "wandavision", note: "Atravessando três vezes a barreira do Hex de Wanda em Westview, Monica Rambeau reescreve suas células, ganha poderes de manipulação de energia e é recrutada para o espaço." },
+          { id: "cm_shangchi", title: "Shang-Chi e a Lenda dos Dez Anéis (Cena Pós-Créditos)", year: "2021", type: "special", duration: 5, posterKey: "shangchi", note: "Carol Danvers participa por holograma da análise do sinal cósmico emitido pelos Dez Anéis antes de partir em missão espacial." },
+          { id: "cm_msmarvel", title: "Ms. Marvel (6 Episódios)", year: "2022", type: "series", duration: 275, posterKey: "msmarvel", note: "Superfã da Capitã Marvel em Jersey City, Kamala Khan ativa o bracelete quântico de sua bisavó, desperta sua mutação cósmica e troca de lugar com Carol Danvers no final." },
+          { id: "cm_secretinvasion", title: "Invasão Secreta (6 Episódios)", year: "2023", type: "series", duration: 265, posterKey: "secretinvasion", note: "Com Carol ainda buscando um novo lar para os Skrulls no espaço, uma facção rebelde liderada por Gravik tenta provocar uma guerra nuclear na Terra contra Nick Fury." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "As Marvels e a Fenda no Universo X-Men",
+        subtitle: "2023 – 2026 • O emaranhamento quântico e o prelúdio de Doutor Destino",
+        items: [
+          { id: "cm_themarvels", title: "As Marvels", year: "2023", type: "movie", duration: 105, posterKey: "themarvels", note: "Carol Danvers, Monica Rambeau e Kamala Khan têm seus poderes entrelaçados contra Dar-Benn; ao selar uma fenda no espaço-tempo, Monica fica presa no universo dos X-Men." },
+          { id: "cm_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Com Monica Rambeau perdida na realidade dos X-Men, a crise multiversal de Victor von Doom coloca Carol Danvers no centro da colisão entre universos." }
+        ]
+      }
+    ];
+
+    // 13. DATA: HAWKEYE (CLINT BARTON & KATE BISHOP)
+    const HAWKEYE_DATA = [
+      {
+        act: "Ato I",
+        title: "O Melhor Atirador da S.H.I.E.L.D. e o Coração dos Vingadores",
+        subtitle: "2011 – 2016 • De agente sob controle mental ao pai de família da equipe",
+        items: [
+          { id: "hw_thor1", title: "Thor", year: "2011", type: "movie", duration: 115, posterKey: "thor1", note: "Primeira aparição de Clint Barton: posicionado com seu arco composto acima da cratera do Mjolnir aguardando ordens de Phil Coulson." },
+          { id: "hw_avengers", title: "Os Vingadores", year: "2012", type: "movie", duration: 143, posterKey: "avengers", note: "Controlado pelo cetro de Loki no início, Clint é libertado por Natasha e se torna essencial na defesa aérea de Nova York." },
+          { id: "hw_ultron", title: "Vingadores: Era de Ultron", year: "2015", type: "movie", duration: 141, posterKey: "ultron", note: "Revela sua fazenda secreta e família, inspira Wanda a se tornar uma Vingadora e é salvo em Sokovia pelo sacrifício de Pietro Maximoff." },
+          { id: "hw_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Sai da aposentadoria para resgatar Wanda e ajudar Steve Rogers no aeroporto de Leipzig, aceitando prisão domiciliar para ficar com os filhos." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Sombrio Ronin e o Teste da Manopla",
+        subtitle: "2019 • O luto pelo desaparecimento da família e a perda de Natasha",
+        items: [
+          { id: "hw_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Após sua família desaparecer no Estalo, Clint torna-se o implacável vigilante Ronin por cinco anos até ser resgatado por Natasha e sobreviver ao sacrifício em Vormir." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "O Natal em Nova York e a Passagem do Arco para Kate Bishop",
+        subtitle: "2021 – 2024 • Enfrentando as consequências da era Ronin e o Rei do Crime",
+        items: [
+          { id: "hw_series", title: "Gavião Arqueiro (Todos os 6 Episódios)", year: "2021", type: "series", duration: 295, posterKey: "hawkeye", note: "Clint tenta voltar para casa no Natal, mas precisa treinar sua fã Kate Bishop para recuperar o traje de Ronin e enfrentar a Gangue do Agasalho, Maya Lopez, Yelena Belova e Wilson Fisk." },
+          { id: "hw_echo", title: "Echo (Flashbacks da Era Ronin)", year: "2024", type: "series", duration: 195, posterKey: "echo", note: "Aprofunda as consequências diretas do ataque de Clint como Ronin contra a máfia de William Lopez e a ascensão de Maya Lopez." },
+          { id: "hw_themarvels", title: "As Marvels (Cena Final — Jovens Vingadores)", year: "2023", type: "special", duration: 5, posterKey: "themarvels", note: "Kate Bishop é recrutada diretamente em seu apartamento por Kamala Khan (Ms. Marvel) para formar uma nova equipe de jovens heróis." }
+        ]
+      }
+    ];
+
+    // 14. DATA: DOCTOR STRANGE (STEPHEN STRANGE)
+    const STRANGE_DATA = [
+      {
+        act: "Ato I",
+        title: "O Mestre das Artes Místicas e o Olho de Agamotto",
+        subtitle: "2016 – 2017 • De neurocirurgião arrogante a protetor do Sanctum de Nova York",
+        items: [
+          { id: "ds_1", title: "Doutor Estranho", year: "2016", type: "movie", duration: 115, posterKey: "doctorstrange1", note: "Após perder o movimento das mãos, Stephen Strange aprende magia com a Anciã e Wong em Kamar-Taj e derrota Dormammu usando a Joia do Tempo." },
+          { id: "ds_thor3", title: "Thor: Ragnarok (Participação no Sanctum)", year: "2017", type: "special", duration: 10, posterKey: "thor3", note: "Agora Mestre do Sanctum Sanctorum, Strange intercepta Loki em Nova York e envia Thor e Loki diretamente para Odin na Noruega." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "14 Milhões de Futuros e a Guerra do Infinito",
+        subtitle: "2018 – 2019 • O guardião da Joia do Tempo em Titã",
+        items: [
+          { id: "ds_infinitywar", title: "Vingadores: Guerra Infinita", year: "2018", type: "movie", duration: 149, posterKey: "infinitywar", note: "Strange vê 14.000.605 futuros possíveis e entrega a Joia do Tempo a Thanos para poupar Tony Stark, garantindo o único caminho para a vitória." },
+          { id: "ds_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Abre os portais de todo o universo para reunir os exércitos dos heróis e faz o sinal decisivo de 'um dedo' para Tony Stark realizar o estalo." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "As Rupturas do Multiverso e o Terceiro Olho",
+        subtitle: "2021 – 2022 • As Runas de Kof-Kol, a Feiticeira Escarlate e Clea",
+        items: [
+          { id: "ds_nowayhome", title: "Homem-Aranha: Sem Volta Para Casa", year: "2021", type: "movie", duration: 148, posterKey: "nowayhome", note: "Ao tentar ajudar Peter Parker com um feitiço de esquecimento, Strange fratura as barreiras do Multiverso e precisa conter a invasão infinita de variantes." },
+          { id: "ds_eternals", title: "Eternos (Expansão Cósmica e o Cavaleiro Negro)", year: "2021", type: "movie", duration: 156, posterKey: "eternals", note: "Amplia o lado místico e celestial do MCU pós-Ultimato, preparando o terreno para ameaças cósmicas e apresentando a Espada de Ébano e Blade na cena pós-créditos." },
+          { id: "ds_mom", title: "Doutor Estranho no Multiverso da Loucura", year: "2022", type: "movie", duration: 126, posterKey: "mom", note: "Strange atravessa realidades com America Chavez para protegê-la da Feiticeira Escarlate, usa o Darkhold despertando um terceiro olho e parte com Clea para deter uma Incursão." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "A Confluência das Incursões",
+        subtitle: "2026 • O papel central de Strange contra o Doutor Destino",
+        items: [
+          { id: "ds_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Com sua experiência direta em Incursões e no Darkhold, Doutor Estranho retorna como peça-chave na luta contra Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 15. DATA: ANT-MAN (SCOTT LANG & HOPE VAN DYNE)
+    const ANTMAN_DATA = [
+      {
+        act: "Ato I",
+        title: "O Roubo do Traje Pym e o Reino Quântico",
+        subtitle: "2015 – 2016 • De ex-presidiário a herói em tamanho subatômico",
+        items: [
+          { id: "am_1", title: "Homem-Formiga", year: "2015", type: "movie", duration: 117, posterKey: "antman1", note: "Recrutado por Hank Pym e Hope van Dyne, Scott Lang veste o traje que manipula partículas Pym, derrota Darren Cross (Jaqueta Amarela) e sobrevive ao Reino Quântico." },
+          { id: "am_civilwar", title: "Capitão América: Guerra Civil", year: "2016", type: "movie", duration: 147, posterKey: "civilwar", note: "Convocado por Sam Wilson para o lado do Capitão América, Scott surpreende a todos ao se transformar no gigantesco Gigante durante a batalha do aeroporto." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Resgate de Janet van Dyne e a Chave da Viagem no Tempo",
+        subtitle: "2018 – 2019 • Preso no Reino Quântico durante o Estalo",
+        items: [
+          { id: "am_2", title: "Homem-Formiga e a Vespa", year: "2018", type: "movie", duration: 118, posterKey: "antman2", note: "Scott e Hope enfrentam Ava Starr (Fantasma) para resgatar Janet van Dyne do Reino Quântico; na cena pós-créditos, Hank, Janet e Hope viram pó e deixam Scott preso lá dentro." },
+          { id: "am_endgame", title: "Vingadores: Ultimato", year: "2019", type: "movie", duration: 181, posterKey: "endgame", note: "Salvo por um rato cinco anos depois (que para ele foram apenas cinco horas), Scott traz aos Vingadores a ideia decisiva do Assalto no Tempo pelo Reino Quântico." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "A Rebelião em Quantumania e o Destino do Multiverso",
+        subtitle: "2023 – 2026 • O embate contra Kang e a chegada de Victor von Doom",
+        items: [
+          { id: "am_3", title: "Homem-Formiga e a Vespa: Quantumania", year: "2023", type: "movie", duration: 124, posterKey: "quantumania", note: "Um sinal criado por Cassie Lang suga toda a família Pym-Lang para o Reino Quântico, onde enfrentam Kang, o Conquistador — deixando Scott com a dúvida se evitou ou acelerou uma catástrofe maior." },
+          { id: "am_doomsday", title: "Vingadores: Doutor Destino", year: "2026", type: "movie", duration: 165, premiere: true, posterKey: "doomsday", note: "Scott Lang retorna ao lado dos Vingadores para enfrentar a ameaça multiversal que emergiu após a queda de Kang: Victor von Doom." }
+        ]
+      }
+    ];
+
+    // 16. DATA: THE DEFENDERS
+    const DEFENDERS_DATA = [
+      {
+        act: "Ato I",
+        title: "O Demônio de Hell's Kitchen e a Investigadora de Alias",
+        subtitle: "2015 • O início da era urbana após a Batalha de Nova York",
+        items: [
+          { id: "def_dd1", title: "Demolidor — Temporada 1 (13 Episódios)", year: "2015", type: "series", duration: 715, posterKey: "daredevil1", note: "Cego desde a infância, o advogado Matt Murdock combate o crime à noite em Hell's Kitchen e enfrenta pela primeira vez o império de Wilson Fisk (Rei do Crime)." },
+          { id: "def_jj1", title: "Jessica Jones — Temporada 1 (13 Episódios)", year: "2015", type: "series", duration: 690, posterKey: "jessicajones1", note: "Com superforça e traumas profundos, a detetive particular Jessica Jones precisa confrontar o manipulador mental Kilgrave e conhece Luke Cage." }
+        ]
+      },
+      {
+        act: "Ato II",
+        title: "O Justiceiro, o Herói do Harlem e o Punho de Ferro",
+        subtitle: "2016 – 2017 • Os quatro vigilantes se preparam para a reunião",
+        items: [
+          { id: "def_dd2", title: "Demolidor — Temporada 2 (13 Episódios)", year: "2016", type: "series", duration: 720, posterKey: "daredevil2", note: "Matt Murdock entra em choque moral com o brutal Frank Castle (O Justiceiro) enquanto Elektra Natchios retorna trazendo a ameaça milenar do Tentáculo." },
+          { id: "def_lc1", title: "Luke Cage — Temporada 1 (13 Episódios)", year: "2016", type: "series", duration: 715, posterKey: "lukecage1", note: "Com pele impenetrável após um experimento na prisão, Luke Cage tenta viver discretamente no Harlem até ser forçado a enfrentar Boca de Algodão e Cascavel." },
+          { id: "def_if1", title: "Punho de Ferro — Temporada 1 (13 Episódios)", year: "2017", type: "series", duration: 710, posterKey: "ironfist1", note: "Dado como morto por 15 anos, Danny Rand retorna a Nova York como o protetor místico de K'un-Lun e descobre que o Tentáculo infiltrou as Empresas Rand." }
+        ]
+      },
+      {
+        act: "Ato III",
+        title: "A Aliança dos Defensores e a Queda de Midland Circle",
+        subtitle: "2017 • Os quatro heróis unidos contra o Tentáculo",
+        items: [
+          { id: "def_team", title: "Os Defensores (Minissérie — 8 Episódios)", year: "2017", type: "series", duration: 425, posterKey: "thedefenders", note: "Demolidor, Jessica Jones, Luke Cage e Punho de Ferro unem forças em Nova York para impedir Alexandra e Elektra de destruírem a cidade sob o edifício Midland Circle." }
+        ]
+      },
+      {
+        act: "Ato IV",
+        title: "Consequências, Ressurreição e o Retorno do Rei do Crime",
+        subtitle: "2017 – 2019 • O fechamento da saga original da Netflix",
+        items: [
+          { id: "def_pun1", title: "O Justiceiro — Temporada 1 (13 Episódios)", year: "2017", type: "series", duration: 700, posterKey: "punisher1", note: "Frank Castle descobre uma conspiração militar por trás do massacre de sua família e trava uma guerra pessoal contra seu ex-irmão de armas Billy Russo." },
+          { id: "def_jj2", title: "Jessica Jones — Temporada 2 (13 Episódios)", year: "2018", type: "series", duration: 685, posterKey: "jessicajones2", note: "Jessica investiga os experimentos ilegais da IGH que lhe deram poderes e descobre que sua própria mãe sobreviveu ao acidente de carro da família." },
+          { id: "def_lc2", title: "Luke Cage — Temporada 2 (13 Episódios)", year: "2018", type: "series", duration: 730, posterKey: "lukecage2", note: "Celebridade no Harlem, Luke enfrenta o implacável Bushmaster e assume o controle do clube Harlem's Paradise para tentar conter o crime por dentro." },
+          { id: "def_if2", title: "Punho de Ferro — Temporada 2 (10 Episódios)", year: "2018", type: "series", duration: 530, posterKey: "ironfist2", note: "Davos rouba o poder do Punho de Ferro de Danny Rand, levando Colleen Wing a assumir o legado luminoso enquanto Danny parte pela Ásia investigando as origens do punho." },
+          { id: "def_dd3", title: "Demolidor — Temporada 3 (13 Episódios)", year: "2018", type: "series", duration: 710, posterKey: "daredevil3", note: "Sobrevivendo ao colapso de Midland Circle, Matt Murdock abandona sua vida civil para impedir que Wilson Fisk manipule o FBI e o letal Benjamin Poindexter (Mercenário)." },
+          { id: "def_pun2", title: "O Justiceiro — Temporada 2 (13 Episódios)", year: "2019", type: "series", duration: 695, posterKey: "punisher2", note: "Frank Castle protege a jovem Amy Bendix de fundamentalistas perigosos enquanto enfrenta o desfigurado Billy Russo (Retalho) pela última vez." },
+          { id: "def_jj3", title: "Jessica Jones — Temporada 3 (13 Episódios)", year: "2019", type: "series", duration: 690, posterKey: "jessicajones3", note: "Jessica precisa deter o serial killer Gregory Sallinger ao mesmo tempo em que tenta impedir que sua irmã adotiva Trish Walker cruze a linha definitiva da justiça." }
+        ]
+      },
+      {
+        act: "Ato V",
+        title: "A Integração Oficial ao MCU e Renascido",
+        subtitle: "2021 – 2026 • De Homem-Aranha e Mulher-Hulk a Demolidor: Renascido",
+        items: [
+          { id: "def_nwh", title: "Homem-Aranha: Sem Volta Para Casa (Participação de Matt Murdock)", year: "2021", type: "special", duration: 8, posterKey: "nowayhome", note: "Matt Murdock retorna oficialmente como advogado de Peter Parker, livrando-o das acusações criminais e apanhando um tijolo no ar como um 'ótimo advogado'." },
+          { id: "def_hawkeye", title: "Gavião Arqueiro (O Retorno de Wilson Fisk)", year: "2021", type: "series", duration: 110, posterKey: "hawkeye", note: "Wilson Fisk ressurge nos bastidores de Nova York como o chefão por trás da Gangue do Agasalho e pai adotivo de Maya Lopez." },
+          { id: "def_shehulk", title: "Mulher-Hulk — Ep. 8: Sapo e Coaxar (O Demolidor Amarelo)", year: "2022", type: "special", duration: 35, posterKey: "shehulk", note: "Vestindo o traje clássico vermelho e dourado, Matt Murdock viaja a Los Angeles, enfrenta e se alia a Jennifer Walters." },
+          { id: "def_echo", title: "Echo (Minissérie — 5 Episódios)", year: "2024", type: "series", duration: 195, posterKey: "echo", note: "Maya Lopez enfrenta tanto o Demolidor quanto o império de Wilson Fisk em Oklahoma, plantando na cena pós-créditos a candidatura de Fisk à prefeitura de Nova York." },
+          { id: "def_ddba1", title: "Demolidor: Renascido — Temporada 1 (9 Episódios)", year: "2025", type: "series", duration: 450, posterKey: "daredevilba1", note: "Wilson Fisk é eleito prefeito de Nova York e declara guerra aos vigilantes, forçando Matt Murdock a voltar à ativa ao lado de Frank Castle contra o Muse e a Força-Tarefa." },
+          { id: "def_ddba2", title: "Demolidor: Renascido — Temporada 2", year: "2026", type: "series", duration: 420, posterKey: "daredevilba2", note: "A resistência urbana de Nova York se intensifica contra o regime do prefeito Fisk com o retorno de aliados clássicos da era Defensores." },
+          { id: "def_pun_special", title: "O Justiceiro: Um Último Alvo (Apresentação Especial)", year: "2026", type: "special", duration: 55, posterKey: "punisher_special", note: "Especial solo de Jon Bernthal conectando o submundo violento de Frank Castle diretamente aos eventos urbanos de Homem-Aranha: Um Novo Dia." }
+        ]
+      }
+    ];
+
+    const PAGE_CONFIG = {
+      doomsday: {
+        heroName: "Doctor Doom",
+        badgeMain: "Cronologia Oficial • MCU & Multiverso",
+        badgeSub: "Rumo a 18 de Dezembro de 2026",
+        titleHTML: "Maratona <span>Doctor Doom (Avengers: Doomsday)</span>",
+        description: "Checklist interativo em ordem narrativa. Passe o mouse sobre a capa para ampliar com zoom localizado, clique na capa para abrir o pôster completo, marque cada título concluído e clique sobre as observações ofuscadas quando quiser ler sem risco de spoilers.",
+        data: DOOMSDAY_DATA,
+        theme: {
+          "--accent-primary": "#10b981",
+          "--accent-secondary": "#34d399",
+          "--accent-glow": "rgba(16, 185, 129, 0.28)",
+          "--accent-soft": "rgba(16, 185, 129, 0.14)",
+          "--accent-border": "rgba(16, 185, 129, 0.42)"
+        }
+      },
+      wanda: {
+        heroName: "Scarlet Witch",
+        badgeMain: "Cronologia Focada • Magia do Caos",
+        badgeSub: "Saga Completa de Wanda Maximoff",
+        titleHTML: "Maratona <span>Scarlet Witch</span>",
+        description: "Toda a trajetória de Wanda Maximoff em ordem cronológica: da Joia da Mente ao Hex de Westview, a queda em Wundagore, todos os episódios de Agatha Desde Sempre, VisionQuest e seu retorno em Vingadores: Doutor Destino.",
+        data: WANDA_DATA,
+        theme: {
+          "--accent-primary": "#e11d48",
+          "--accent-secondary": "#fb7185",
+          "--accent-glow": "rgba(225, 29, 72, 0.30)",
+          "--accent-soft": "rgba(225, 29, 72, 0.15)",
+          "--accent-border": "rgba(225, 29, 72, 0.44)"
+        }
+      },
+      spiderman: {
+        heroName: "Spider-Man",
+        badgeMain: "Cronologia Multiversal • Teia da Vida",
+        badgeSub: "Raimi • Webb • MCU • Spider-Verse",
+        titleHTML: "Maratona <span>Spider-Man</span>",
+        description: "A jornada completa do Cabeça de Teia: da trilogia de Sam Raimi e a duologia de Andrew Garfield até os filmes de Tom Holland no MCU, o Aranhaverso de Miles Morales e Vingadores: Doutor Destino.",
+        data: SPIDERMAN_DATA,
+        theme: {
+          "--accent-primary": "#2563eb",
+          "--accent-secondary": "#60a5fa",
+          "--accent-glow": "rgba(37, 99, 235, 0.32)",
+          "--accent-soft": "rgba(37, 99, 235, 0.16)",
+          "--accent-border": "rgba(59, 130, 246, 0.45)"
+        }
+      },
+      xmen: {
+        heroName: "X-Men",
+        badgeMain: "Cronologia Mutante • Terra-10005",
+        badgeSub: "First Class • Trilogy • Logan • Deadpool",
+        titleHTML: "Maratona <span>X-Men</span>",
+        description: "Toda a saga dos Filhos do Átomo em ordem cronológica: de Primeira Classe e Origens: Wolverine à trilogia clássica, Dias de Um Futuro Esquecido, Logan, a trilogia Deadpool e a entrada oficial no MCU.",
+        data: XMEN_DATA,
+        theme: {
+          "--accent-primary": "#ca8a04",
+          "--accent-secondary": "#facc15",
+          "--accent-glow": "rgba(234, 179, 8, 0.28)",
+          "--accent-soft": "rgba(234, 179, 8, 0.14)",
+          "--accent-border": "rgba(234, 179, 8, 0.44)"
+        }
+      },
+      guardians: {
+        heroName: "Guardians of the Galaxy",
+        badgeMain: "Cronologia Cósmica • Knowhere",
+        badgeSub: "Vol. 1 • I Am Groot • Vol. 2 • Vol. 3",
+        titleHTML: "Maratona <span>Guardians of the Galaxy</span>",
+        description: "A jornada espacial dos desajustados mais queridos da galáxia: da formação em Xandar e os 10 curtas de Eu Sou Groot até Vormir, o Especial de Festas, o emocionante Vol. 3 e o retorno de Peter Quill.",
+        data: GUARDIANS_DATA,
+        theme: {
+          "--accent-primary": "#ea580c",
+          "--accent-secondary": "#fb923c",
+          "--accent-glow": "rgba(249, 115, 22, 0.30)",
+          "--accent-soft": "rgba(249, 115, 22, 0.15)",
+          "--accent-border": "rgba(249, 115, 22, 0.45)"
+        }
+      },
+      ironman: {
+        heroName: "Iron Man",
+        badgeMain: "Cronologia do Gênio • Mark I à LXXXV",
+        badgeSub: "A Jornada Completa de Tony Stark",
+        titleHTML: "Maratona <span>Iron Man</span>",
+        description: "O arco que deu origem a todo o Universo Cinematográfico Marvel: da caverna no Afeganistão ao estalo com a Mark LXXXV, o legado em Coração de Ferro e o retorno de Robert Downey Jr. como Victor von Doom.",
+        data: IRONMAN_DATA,
+        theme: {
+          "--accent-primary": "#dc2626",
+          "--accent-secondary": "#f87171",
+          "--accent-glow": "rgba(220, 38, 38, 0.32)",
+          "--accent-soft": "rgba(220, 38, 38, 0.16)",
+          "--accent-border": "rgba(239, 68, 68, 0.46)"
+        }
+      },
+      captainamerica: {
+        heroName: "Captain America",
+        badgeMain: "Cronologia do Escudo • 1943 a 2026",
+        badgeSub: "Steve Rogers • Peggy Carter • Sam Wilson",
+        titleHTML: "Maratona <span>Captain America</span>",
+        description: "Do Soro do Supersoldado na Segunda Guerra Mundial e a fundação da S.H.I.E.L.D. com Peggy Carter até a entrega do escudo para Sam Wilson, a crise do Adamantium e a liderança dos Vingadores.",
+        data: CAPTAINAMERICA_DATA,
+        theme: {
+          "--accent-primary": "#1d4ed8",
+          "--accent-secondary": "#60a5fa",
+          "--accent-glow": "rgba(29, 78, 216, 0.32)",
+          "--accent-soft": "rgba(29, 78, 216, 0.16)",
+          "--accent-border": "rgba(59, 130, 246, 0.46)"
+        }
+      },
+      thor: {
+        heroName: "Thor",
+        badgeMain: "Cronologia de Asgard • Mjolnir & Stormbreaker",
+        badgeSub: "A Jornada do Deus do Trovão",
+        titleHTML: "Maratona <span>Thor</span>",
+        description: "De príncipe arrogante banido de Asgard à queda de seu lar no Ragnarok, a perda de Loki, a aliança com os Guardiões, a Poderosa Thor e o retorno contra o Doutor Destino.",
+        data: THOR_DATA,
+        theme: {
+          "--accent-primary": "#0284c7",
+          "--accent-secondary": "#38bdf8",
+          "--accent-glow": "rgba(14, 165, 233, 0.30)",
+          "--accent-soft": "rgba(14, 165, 233, 0.15)",
+          "--accent-border": "rgba(56, 189, 248, 0.45)"
+        }
+      },
+      hulk: {
+        heroName: "Hulk (MCU)",
+        badgeMain: "Cronologia Gama • Exclusivo MCU",
+        badgeSub: "A Jornada de Bruce Banner no MCU",
+        titleHTML: "Maratona <span>Hulk (MCU)</span>",
+        description: "A linha do tempo canônica de Bruce Banner dentro do MCU: de O Incrível Hulk (2008) ao Professor Hulk, os episódios-chave de Mulher-Hulk com Skaar e o fechamento em Admirável Mundo Novo.",
+        data: HULK_DATA,
+        theme: {
+          "--accent-primary": "#16a34a",
+          "--accent-secondary": "#4ade80",
+          "--accent-glow": "rgba(34, 197, 94, 0.30)",
+          "--accent-soft": "rgba(34, 197, 94, 0.15)",
+          "--accent-border": "rgba(74, 222, 128, 0.45)"
+        }
+      },
+      blackwidow: {
+        heroName: "Black Widow",
+        badgeMain: "Cronologia da Sala Vermelha • Espionagem",
+        badgeSub: "Natasha Romanoff & Yelena Belova",
+        titleHTML: "Maratona <span>Black Widow</span>",
+        description: "Da infiltração nas Indústrias Stark e a queda da S.H.I.E.L.D. até a destruição da Sala Vermelha, o sacrifício em Vormir e a ascensão de Yelena Belova nos Novos Vingadores.",
+        data: BLACKWIDOW_DATA,
+        theme: {
+          "--accent-primary": "#be123c",
+          "--accent-secondary": "#fb7185",
+          "--accent-glow": "rgba(225, 29, 72, 0.30)",
+          "--accent-soft": "rgba(225, 29, 72, 0.15)",
+          "--accent-border": "rgba(244, 63, 94, 0.45)"
+        }
+      },
+      blackpanther: {
+        heroName: "Black Panther",
+        badgeMain: "Cronologia do Vibranium • Wakanda Forever",
+        badgeSub: "Hatut Zeraze • T'Challa • Shuri",
+        titleHTML: "Maratona <span>Black Panther</span>",
+        description: "Das missões históricas em Olhos de Wakanda e a estreia de T'Challa em Guerra Civil até o duelo contra Killmonger, a guerra com Talokan e o reinado de Shuri.",
+        data: BLACKPANTHER_DATA,
+        theme: {
+          "--accent-primary": "#9333ea",
+          "--accent-secondary": "#c084fc",
+          "--accent-glow": "rgba(168, 85, 247, 0.30)",
+          "--accent-soft": "rgba(168, 85, 247, 0.15)",
+          "--accent-border": "rgba(192, 132, 252, 0.45)"
+        }
+      },
+      captainmarvel: {
+        heroName: "Captain Marvel",
+        badgeMain: "Cronologia Cósmica • Higher, Further, Faster",
+        badgeSub: "Carol Danvers • Monica Rambeau • Kamala Khan",
+        titleHTML: "Maratona <span>Captain Marvel & The Marvels</span>",
+        description: "De 1995 com o Tesseract e a Guerra Kree-Skrull até Ms. Marvel, Invasão Secreta e o emaranhamento quântico que prendeu Monica Rambeau na realidade dos X-Men.",
+        data: CAPTAINMARVEL_DATA,
+        theme: {
+          "--accent-primary": "#d97706",
+          "--accent-secondary": "#fbbf24",
+          "--accent-glow": "rgba(245, 158, 11, 0.30)",
+          "--accent-soft": "rgba(245, 158, 11, 0.15)",
+          "--accent-border": "rgba(251, 191, 36, 0.45)"
+        }
+      },
+      hawkeye: {
+        heroName: "Hawkeye",
+        badgeMain: "Cronologia do Arco • Ronin & Kate Bishop",
+        badgeSub: "Clint Barton & a Nova Geração",
+        titleHTML: "Maratona <span>Hawkeye</span>",
+        description: "Do agente da S.H.I.E.L.D. no Novo México à sombria era Ronin após o Estalo, a parceria natalina com Kate Bishop em Nova York e o encontro com os Jovens Vingadores.",
+        data: HAWKEYE_DATA,
+        theme: {
+          "--accent-primary": "#7c3aed",
+          "--accent-secondary": "#a78bfa",
+          "--accent-glow": "rgba(139, 92, 246, 0.30)",
+          "--accent-soft": "rgba(139, 92, 246, 0.15)",
+          "--accent-border": "rgba(167, 139, 250, 0.45)"
+        }
+      },
+      strange: {
+        heroName: "Doctor Strange",
+        badgeMain: "Cronologia das Artes Místicas • Kamar-Taj",
+        badgeSub: "O Guardião do Sanctum Sanctorum",
+        titleHTML: "Maratona <span>Doctor Strange</span>",
+        description: "Do acidente em Nova York ao duelo contra Dormammu, os 14 milhões de futuros em Titã, a ruptura do feitiço em Sem Volta Para Casa e o alerta de Clea sobre as Incursões.",
+        data: STRANGE_DATA,
+        theme: {
+          "--accent-primary": "#b45309",
+          "--accent-secondary": "#fbbf24",
+          "--accent-glow": "rgba(217, 119, 6, 0.30)",
+          "--accent-soft": "rgba(217, 119, 6, 0.15)",
+          "--accent-border": "rgba(245, 158, 11, 0.45)"
+        }
+      },
+      antman: {
+        heroName: "Ant-Man",
+        badgeMain: "Cronologia Subatômica • Pym Particles",
+        badgeSub: "Scott Lang, Hope van Dyne & o Reino Quântico",
+        titleHTML: "Maratona <span>Ant-Man</span>",
+        description: "De ladrão regenerado a peça fundamental para o Assalto no Tempo em Ultimato e o enfrentamento direto contra Kang, o Conquistador, nas profundezas do Reino Quântico.",
+        data: ANTMAN_DATA,
+        theme: {
+          "--accent-primary": "#b91c1c",
+          "--accent-secondary": "#f87171",
+          "--accent-glow": "rgba(220, 38, 38, 0.30)",
+          "--accent-soft": "rgba(220, 38, 38, 0.15)",
+          "--accent-border": "rgba(248, 113, 113, 0.45)"
+        }
+      },
+      defenders: {
+        heroName: "The Defenders",
+        badgeMain: "Cronologia Urbana • Hell's Kitchen & Harlem",
+        badgeSub: "Saga Netflix + Disney+ Born Again",
+        titleHTML: "Maratona <span>The Defenders</span>",
+        description: "A linha do tempo urbana completa de Nova York: Demolidor, Jessica Jones, Luke Cage, Punho de Ferro, Os Defensores, O Justiceiro, Echo e Demolidor: Renascido.",
+        data: DEFENDERS_DATA,
+        theme: {
+          "--accent-primary": "#9f1239",
+          "--accent-secondary": "#fb7185",
+          "--accent-glow": "rgba(190, 18, 60, 0.32)",
+          "--accent-soft": "rgba(190, 18, 60, 0.16)",
+          "--accent-border": "rgba(244, 63, 94, 0.46)"
+        }
+      }
+    };
+
+    let currentPage = "doomsday";
+    let progressByPage = {
+      doomsday: {},
+      wanda: {},
+      spiderman: {},
+      xmen: {},
+      guardians: {},
+      ironman: {},
+      captainamerica: {},
+      thor: {},
+      hulk: {},
+      blackwidow: {},
+      blackpanther: {},
+      captainmarvel: {},
+      hawkeye: {},
+      strange: {},
+      antman: {},
+      defenders: {}
+    };
+    let revealedSpoilers = {};
+    let currentFilter = "all";
+    let searchQuery = "";
+    let collapsedActs = {};
+
+    function loadState() {
+      try {
+        const savedV2 = localStorage.getItem(STORAGE_KEY_V2);
+        if (savedV2) {
+          const parsed = JSON.parse(savedV2);
+          progressByPage = {
+            doomsday: parsed.doomsday || {},
+            wanda: parsed.wanda || {},
+            spiderman: parsed.spiderman || {},
+            xmen: parsed.xmen || {},
+            guardians: parsed.guardians || {},
+            ironman: parsed.ironman || {},
+            captainamerica: parsed.captainamerica || {},
+            thor: parsed.thor || {},
+            hulk: parsed.hulk || {},
+            blackwidow: parsed.blackwidow || {},
+            blackpanther: parsed.blackpanther || {},
+            captainmarvel: parsed.captainmarvel || {},
+            hawkeye: parsed.hawkeye || {},
+            strange: parsed.strange || {},
+            antman: parsed.antman || {},
+            defenders: parsed.defenders || {}
+          };
+        } else {
+          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacy) {
+            progressByPage.doomsday = JSON.parse(legacy) || {};
+            saveState();
+          }
+        }
+      } catch (e) {
+        progressByPage = {
+          doomsday: {},
+          wanda: {},
+          spiderman: {},
+          xmen: {},
+          guardians: {},
+          ironman: {},
+          captainamerica: {},
+          thor: {},
+          hulk: {},
+          blackwidow: {},
+          blackpanther: {},
+          captainmarvel: {},
+          hawkeye: {},
+          strange: {},
+          antman: {},
+          defenders: {}
+        };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(progressByPage));
+      } catch (e) {}
+    }
+
+    function getActiveData() {
+      return (PAGE_CONFIG[currentPage] || PAGE_CONFIG.doomsday).data;
+    }
+
+    function getActiveCompletedMap() {
+      if (!progressByPage[currentPage]) {
+        progressByPage[currentPage] = {};
+      }
+      return progressByPage[currentPage];
+    }
+
+    function applyTheme(pageKey) {
+      const cfg = PAGE_CONFIG[pageKey];
+      if (!cfg) return;
+      const root = document.documentElement;
+      Object.entries(cfg.theme).forEach(([prop, val]) => {
+        root.style.setProperty(prop, val);
+      });
+      document.getElementById("hero-badge-main").textContent = cfg.badgeMain;
+      document.getElementById("hero-badge-sub").textContent = cfg.badgeSub;
+      document.getElementById("hero-title").innerHTML = cfg.titleHTML;
+      document.getElementById("hero-description").textContent = cfg.description;
+    }
+
+    function switchPage(pageKey) {
+      if (!PAGE_CONFIG[pageKey]) return;
+      hidePosterLoupe();
+      currentPage = pageKey;
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isActive = btn.dataset.page === pageKey;
+        btn.classList.toggle("active", isActive);
+        if (isActive) {
+          btn.scrollIntoView({
+            behavior: "smooth",
+            inline: "center",
+            block: "nearest"
+          });
+        }
+      });
+      applyTheme(pageKey);
+      render();
+    }
+
+    function initTabsCarousel() {
+      const carousel = document.getElementById("tabsCarousel");
+      if (!carousel) return;
+      carousel.addEventListener("wheel", (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          carousel.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    function formatMinutes(totalMins) {
+      const hours = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      return `${hours}h ${String(mins).padStart(2, "0")}m`;
+    }
+
+    function toggleItem(id) {
+      const map = getActiveCompletedMap();
+      if (map[id]) {
+        delete map[id];
+      } else {
+        map[id] = true;
+      }
+      saveState();
+      render();
+    }
+
+    function toggleSpoiler(event, id) {
+      event.stopPropagation();
+      revealedSpoilers[id] = !revealedSpoilers[id];
+      const el = event.currentTarget;
+      el.classList.toggle("revealed", !!revealedSpoilers[id]);
+    }
+
+    function toggleAct(actIndex) {
+      const key = `${currentPage}_${actIndex}`;
+      collapsedActs[key] = !collapsedActs[key];
+      render();
+    }
+
+    function toggleAllActs(expand) {
+      const data = getActiveData();
+      data.forEach((_, idx) => {
+        collapsedActs[`${currentPage}_${idx}`] = !expand;
+      });
+      render();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".controls .filter-group:first-child .btn[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === filter);
+      });
+      render();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      render();
+    }
+
+    function resetProgress() {
+      const label = PAGE_CONFIG[currentPage].heroName;
+      if (confirm(`Deseja realmente zerar todo o progresso marcado nesta aba (${label})?`)) {
+        progressByPage[currentPage] = {};
+        saveState();
+        render();
+      }
+    }
+
+    /* =========================================================
+       1. ZOOM LOCALIZADO AO PASSAR O MOUSE SOBRE A CAPA (HOVER)
+       ========================================================= */
+    let hoverLoupeZoom = 2.0;
+    let activeThumbEl = null;
+
+    function showPosterLoupe(event, posterKey, title) {
+      if (event.pointerType === "touch") return;
+      const thumb = event.currentTarget;
+      const loupe = document.getElementById("poster-loupe");
+      const mediaWrap = document.getElementById("poster-loupe-media");
+      const caption = document.getElementById("poster-loupe-caption");
+      const zoomPill = document.getElementById("poster-loupe-zoom-pill");
+      if (!thumb || !loupe || !mediaWrap) return;
+
+      activeThumbEl = thumb;
+      mediaWrap.innerHTML = "";
+
+      // Clona o elemento já carregado na miniatura (zero atraso / zero piscada)
+      const sourceMedia = thumb.querySelector("img, svg");
+      if (sourceMedia) {
+        const cloned = sourceMedia.cloneNode(true);
+        if (cloned.tagName === "IMG") {
+          cloned.removeAttribute("loading");
+          cloned.removeAttribute("onerror");
+          cloned.src = sourceMedia.currentSrc || sourceMedia.src;
+        }
+        mediaWrap.appendChild(cloned);
+      } else {
+        mediaWrap.innerHTML = getPosterMarkup(posterKey, title);
+      }
+
+      caption.textContent = title;
+      if (zoomPill) zoomPill.textContent = `${hoverLoupeZoom.toFixed(1)}x`;
+      loupe.classList.add("visible");
+      movePosterLoupe(event);
+    }
+
+    function movePosterLoupe(event) {
+      if (event.pointerType === "touch") return;
+      const thumb = event.currentTarget || activeThumbEl;
+      const loupe = document.getElementById("poster-loupe");
+      if (!thumb || !loupe || !loupe.classList.contains("visible")) return;
+
+      const rect = thumb.getBoundingClientRect();
+      if (
+        event.clientX < rect.left - 2 ||
+        event.clientX > rect.right + 2 ||
+        event.clientY < rect.top - 2 ||
+        event.clientY > rect.bottom + 2
+      ) {
+        hidePosterLoupe();
+        return;
+      }
+
+      const xPct = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+      const yPct = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+
+      // Atualiza o foco localizado dentro da janela ampliada
+      const media = loupe.querySelector(".poster-loupe-media img, .poster-loupe-media svg");
+      if (media) {
+        media.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+        media.style.transform = `scale(${hoverLoupeZoom.toFixed(2)})`;
+      }
+
+      // Atualiza a retícula na miniatura mostrando exatamente a área ampliada
+      const reticle = thumb.querySelector(".poster-lens-reticle");
+      if (reticle) {
+        const sizePct = 100 / hoverLoupeZoom;
+        const leftPct = Math.max(0, Math.min(100 - sizePct, xPct - sizePct / 2));
+        const topPct = Math.max(0, Math.min(100 - sizePct, yPct - sizePct / 2));
+        reticle.style.width = `${sizePct.toFixed(1)}%`;
+        reticle.style.height = `${sizePct.toFixed(1)}%`;
+        reticle.style.left = `${leftPct.toFixed(1)}%`;
+        reticle.style.top = `${topPct.toFixed(1)}%`;
+      }
+
+      // Posiciona a janela flutuante ao lado do cursor sem sair da tela
+      const loupeW = 280;
+      const loupeH = 420;
+      const margin = 16;
+      let left = rect.right + 16;
+      if (left + loupeW > window.innerWidth - margin) {
+        left = rect.left - loupeW - 16;
+      }
+      left = Math.max(margin, Math.min(window.innerWidth - loupeW - margin, left));
+
+      let top = event.clientY - loupeH / 2;
+      top = Math.max(margin, Math.min(window.innerHeight - loupeH - margin, top));
+
+      loupe.style.left = `${left}px`;
+      loupe.style.top = `${top}px`;
+    }
+
+    function wheelPosterLoupe(event) {
+      const loupe = document.getElementById("poster-loupe");
+      if (!loupe || !loupe.classList.contains("visible")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const delta = event.deltaY < 0 ? 0.3 : -0.3;
+      hoverLoupeZoom = Math.max(1.2, Math.min(3.5, +(hoverLoupeZoom + delta).toFixed(1)));
+      const zoomPill = document.getElementById("poster-loupe-zoom-pill");
+      if (zoomPill) zoomPill.textContent = `${hoverLoupeZoom.toFixed(1)}x`;
+      movePosterLoupe(event);
+    }
+
+    function hidePosterLoupe() {
+      activeThumbEl = null;
+      const loupe = document.getElementById("poster-loupe");
+      if (loupe) loupe.classList.remove("visible");
+    }
+
+    /* =========================================================
+       2. MODAL AO CLICAR NA CAPA (EXIBE O PÔSTER COMPLETO)
+       ========================================================= */
+    let modalZoomLevel = 1.0;
+
+    function getModalMediaEl() {
+      const box = document.getElementById("modal-poster-box");
+      return box ? box.querySelector("img, svg") : null;
+    }
+
+    function applyModalZoomTransform(xPct = 50, yPct = 50) {
+      const box = document.getElementById("modal-poster-box");
+      const media = getModalMediaEl();
+      const statusEl = document.getElementById("modal-zoom-status");
+      if (!box || !media) return;
+
+      const isZoomed = modalZoomLevel > 1.01;
+      box.classList.toggle("zoomed", isZoomed);
+
+      if (isZoomed) {
+        media.style.transformOrigin = `${xPct.toFixed(1)}% ${yPct.toFixed(1)}%`;
+        media.style.transform = `scale(${modalZoomLevel.toFixed(1)})`;
+        if (statusEl) statusEl.textContent = `Zoom ${modalZoomLevel.toFixed(1)}x`;
+      } else {
+        media.style.transformOrigin = "50% 50%";
+        media.style.transform = "scale(1)";
+        if (statusEl) statusEl.textContent = "Pôster completo (1.0x)";
+      }
+    }
+
+    function stepModalZoom(delta) {
+      modalZoomLevel = Math.max(1.0, Math.min(3.4, +(modalZoomLevel + delta).toFixed(1)));
+      applyModalZoomTransform(50, 50);
+    }
+
+    function resetModalZoom() {
+      modalZoomLevel = 1.0;
+      applyModalZoomTransform(50, 50);
+    }
+
+    function initModalZoomEvents() {
+      const box = document.getElementById("modal-poster-box");
+      if (!box || box.dataset.zoomBound) return;
+      box.dataset.zoomBound = "1";
+
+      box.addEventListener("mousemove", (e) => {
+        if (modalZoomLevel <= 1.01) return;
+        const rect = box.getBoundingClientRect();
+        const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        applyModalZoomTransform(xPct, yPct);
+      });
+
+      box.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const rect = box.getBoundingClientRect();
+        const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        modalZoomLevel = modalZoomLevel > 1.01 ? 1.0 : 2.2;
+        applyModalZoomTransform(xPct, yPct);
+      });
+
+      box.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const rect = box.getBoundingClientRect();
+        const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        const delta = e.deltaY < 0 ? 0.3 : -0.3;
+        modalZoomLevel = Math.max(1.0, Math.min(3.4, +(modalZoomLevel + delta).toFixed(1)));
+        applyModalZoomTransform(xPct, yPct);
+      }, { passive: false });
+    }
+
+    function openPosterModal(event, id) {
+      event.stopPropagation();
+      hidePosterLoupe();
+      const item = findItemById(id);
+      if (!item) return;
+      initModalZoomEvents();
+      document.getElementById("modal-poster-box").innerHTML = getPosterMarkup(item.posterKey, item.title);
+      document.getElementById("modal-poster-title").textContent = item.title;
+      document.getElementById("modal-poster-sub").textContent = `${item.year} • ${formatMinutes(item.duration)}`;
+      resetModalZoom();
+      document.getElementById("poster-modal").classList.add("open");
+    }
+
+    function closePosterModal() {
+      document.getElementById("poster-modal").classList.remove("open");
+      resetModalZoom();
+    }
+
+    function findItemById(id) {
+      const data = getActiveData();
+      for (const act of data) {
+        const found = act.items.find((i) => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function updateStats() {
+      const data = getActiveData();
+      const completedMap = getActiveCompletedMap();
+      let totalItems = 0;
+      let completedCount = 0;
+      let totalMinutes = 0;
+      let watchedMinutes = 0;
+
+      data.forEach((act) => {
+        act.items.forEach((item) => {
+          totalItems++;
+          totalMinutes += item.duration;
+          if (completedMap[item.id]) {
+            completedCount++;
+            watchedMinutes += item.duration;
+          }
+        });
+      });
+
+      const percent = totalItems > 0 ? Math.round((completedCount / totalItems) * 100) : 0;
+      const remainingMinutes = Math.max(0, totalMinutes - watchedMinutes);
+
+      document.getElementById("stat-percent").textContent = `${percent}%`;
+      document.getElementById("stat-count").textContent = `${completedCount} / ${totalItems}`;
+      document.getElementById("stat-watched").textContent = formatMinutes(watchedMinutes);
+      document.getElementById("stat-remaining").textContent = formatMinutes(remainingMinutes);
+      document.getElementById("total-runtime-label").textContent = `Duração total: ${formatMinutes(totalMinutes)}`;
+      document.getElementById("progress-fill").style.width = `${percent}%`;
+
+      const statusEl = document.getElementById("progress-status");
+      if (completedCount === 0) {
+        statusEl.textContent = "Pronto para iniciar a maratona";
+      } else if (completedCount === totalItems) {
+        statusEl.textContent = "Maratona 100% concluída! Tudo pronto para o evento final.";
+      } else {
+        statusEl.textContent = `Faltam ${totalItems - completedCount} título(s) nesta linha do tempo`;
+      }
+    }
+
+    function getTypeBadge(type) {
+      if (type === "movie") return `<span class="type-badge type-movie">Filme</span>`;
+      if (type === "series") return `<span class="type-badge type-series">Série</span>`;
+      return `<span class="type-badge type-special">Especial / Cena</span>`;
+    }
+
+    function render() {
+      hidePosterLoupe();
+      updateStats();
+      const data = getActiveData();
+      const completedMap = getActiveCompletedMap();
+      const container = document.getElementById("acts-container");
+      container.innerHTML = "";
+
+      let globalOrder = 0;
+      let renderedAny = false;
+
+      data.forEach((act, actIndex) => {
+        const actCompletedCount = act.items.filter((i) => completedMap[i.id]).length;
+        const actTotalMinutes = act.items.reduce((acc, i) => acc + i.duration, 0);
+
+        const filteredItems = act.items.map((item) => {
+          globalOrder++;
+          return { ...item, orderNumber: globalOrder };
+        }).filter((item) => {
+          const isDone = !!completedMap[item.id];
+          if (currentFilter === "pending" && isDone) return false;
+          if (currentFilter === "completed" && !isDone) return false;
+          if (currentFilter === "movie" && item.type !== "movie") return false;
+          if (currentFilter === "series" && item.type === "movie") return false;
+
+          if (searchQuery) {
+            const haystack = `${item.title} ${item.note} ${item.year}`.toLowerCase();
+            if (!haystack.includes(searchQuery)) return false;
+          }
+          return true;
+        });
+
+        if (filteredItems.length === 0) return;
+        renderedAny = true;
+
+        const section = document.createElement("section");
+        section.className = "act-section";
+
+        const isCollapsed = !!collapsedActs[`${currentPage}_${actIndex}`];
+
+        section.innerHTML = `
+          <div class="act-header" onclick="toggleAct(${actIndex})">
+            <div class="act-title-group">
+              <h2>
+                <span class="act-tag">${act.act}</span>
+                ${act.title}
+              </h2>
+              <div class="act-subtitle">${act.subtitle}</div>
+            </div>
+            <div class="act-meta">
+              <span class="act-pill">${actCompletedCount}/${act.items.length} concluídos</span>
+              <span class="act-pill">${formatMinutes(actTotalMinutes)}</span>
+              <span>${isCollapsed ? "▼" : "▲"}</span>
+            </div>
+          </div>
+          <div class="act-body ${isCollapsed ? "collapsed" : ""}">
+            ${filteredItems.map((item) => {
+              const isDone = !!completedMap[item.id];
+              const isRevealed = !!revealedSpoilers[item.id];
+              return `
+                <article class="media-card ${isDone ? "completed" : ""} ${item.premiere ? "premiere" : ""}" onclick="toggleItem('${item.id}')">
+                  <div class="checkbox-wrap">
+                    <div class="custom-check">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="poster-thumb"
+                       onclick="openPosterModal(event, '${item.id}')"
+                       onpointerenter="showPosterLoupe(event, '${item.posterKey}', '${escapeHtml(item.title)}')"
+                       onpointermove="movePosterLoupe(event)"
+                       onpointerleave="hidePosterLoupe()"
+                       onwheel="wheelPosterLoupe(event)"
+                       title="Passe o mouse para ampliar localizado (role para zoom) • Clique para abrir o pôster completo">
+                    ${getPosterMarkup(item.posterKey, item.title)}
+                    <div class="poster-lens-reticle"></div>
+                    <div class="poster-zoom-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <div class="media-content">
+                    <div class="media-top">
+                      <span class="order-num">#${String(item.orderNumber).padStart(2, "0")}</span>
+                      <span class="media-title">${item.title}</span>
+                      ${getTypeBadge(item.type)}
+                    </div>
+                    <div class="spoiler-wrapper ${isRevealed ? "revealed" : ""}" onclick="toggleSpoiler(event, '${item.id}')" title="Clique para revelar ou ocultar a observação">
+                      <p class="media-note">${item.note}</p>
+                      <span class="spoiler-hint">👁️ Spoiler • Clique para revelar</span>
+                    </div>
+                  </div>
+
+                  <div class="media-meta-right">
+                    <span class="duration-tag">${formatMinutes(item.duration)}</span>
+                    <span>${item.year}</span>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        container.appendChild(section);
+      });
+
+      if (!renderedAny) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Nenhum título encontrado com os filtros atuais. Tente limpar a busca ou selecionar "Todos".
+          </div>
+        `;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        hidePosterLoupe();
+        closePosterModal();
+      }
+    });
+
+    window.addEventListener("scroll", hidePosterLoupe, { passive: true });
+    window.addEventListener("blur", hidePosterLoupe);
+    document.addEventListener("pointerdown", (e) => {
+      const overThumb = e.target && e.target.closest ? e.target.closest(".poster-thumb") : null;
+      if (!overThumb) hidePosterLoupe();
+    }, { passive: true });
+    document.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const loupe = document.getElementById("poster-loupe");
+      if (!loupe || !loupe.classList.contains("visible")) return;
+      const overThumb = e.target && e.target.closest ? e.target.closest(".poster-thumb") : null;
+      if (!overThumb) hidePosterLoupe();
+    }, { passive: true });
+
+    initTabsCarousel();
+    loadState();
+    applyTheme(currentPage);
+    render();
+  </script>
+</body>
+</html>
