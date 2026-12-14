@@ -31,15 +31,6 @@
     }
 
     body {
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(progressByPage));
-        } catch (e) {}
-      
-        if (typeof window.scheduleDriveSync === "function") {
-          window.scheduleDriveSync();
-        }
-      }
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 42%),
@@ -114,6 +105,106 @@
       color: var(--accent-secondary);
       border-color: var(--accent-border);
       box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    /* Google Auth Bar no Topo */
+    .nav-inner {
+      max-width: 1144px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs-carousel {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .google-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .google-login-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.18);
+    }
+
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 4px 10px 4px 5px;
+      font-size: 0.78rem;
+      color: var(--text-primary);
+    }
+
+    .user-chip img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-secondary);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .sync-dot.syncing {
+      background: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+    }
+
+    .signout-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .signout-btn:hover {
+      color: #fca5a5;
+    }
+
+    @media (max-width: 760px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+      .auth-bar {
+        width: 100%;
+        justify-content: flex-end;
+      }
     }
 
     /* Hero Banner */
@@ -822,23 +913,36 @@
 <body>
   <div class="container">
     <nav class="tabs-wrapper" aria-label="Seleção de Cronologia">
-      <div class="tabs-carousel" id="tabsCarousel">
-        <button class="tab-btn active" data-page="doomsday" onclick="switchPage('doomsday')">Doctor Doom</button>
-        <button class="tab-btn" data-page="wanda" onclick="switchPage('wanda')">Scarlet Witch</button>
-        <button class="tab-btn" data-page="spiderman" onclick="switchPage('spiderman')">Spider-Man</button>
-        <button class="tab-btn" data-page="xmen" onclick="switchPage('xmen')">X-Men</button>
-        <button class="tab-btn" data-page="guardians" onclick="switchPage('guardians')">Guardians of the Galaxy</button>
-        <button class="tab-btn" data-page="ironman" onclick="switchPage('ironman')">Iron Man</button>
-        <button class="tab-btn" data-page="captainamerica" onclick="switchPage('captainamerica')">Captain America</button>
-        <button class="tab-btn" data-page="thor" onclick="switchPage('thor')">Thor</button>
-        <button class="tab-btn" data-page="hulk" onclick="switchPage('hulk')">Hulk (MCU)</button>
-        <button class="tab-btn" data-page="blackwidow" onclick="switchPage('blackwidow')">Black Widow</button>
-        <button class="tab-btn" data-page="blackpanther" onclick="switchPage('blackpanther')">Black Panther</button>
-        <button class="tab-btn" data-page="captainmarvel" onclick="switchPage('captainmarvel')">Captain Marvel</button>
-        <button class="tab-btn" data-page="hawkeye" onclick="switchPage('hawkeye')">Hawkeye</button>
-        <button class="tab-btn" data-page="strange" onclick="switchPage('strange')">Doctor Strange</button>
-        <button class="tab-btn" data-page="antman" onclick="switchPage('antman')">Ant-Man</button>
-        <button class="tab-btn" data-page="defenders" onclick="switchPage('defenders')">The Defenders</button>
+      <div class="nav-inner">
+        <div class="tabs-carousel" id="tabsCarousel">
+          <button class="tab-btn active" data-page="doomsday" onclick="switchPage('doomsday')">Doctor Doom</button>
+          <button class="tab-btn" data-page="wanda" onclick="switchPage('wanda')">Scarlet Witch</button>
+          <button class="tab-btn" data-page="spiderman" onclick="switchPage('spiderman')">Spider-Man</button>
+          <button class="tab-btn" data-page="xmen" onclick="switchPage('xmen')">X-Men</button>
+          <button class="tab-btn" data-page="guardians" onclick="switchPage('guardians')">Guardians of the Galaxy</button>
+          <button class="tab-btn" data-page="ironman" onclick="switchPage('ironman')">Iron Man</button>
+          <button class="tab-btn" data-page="captainamerica" onclick="switchPage('captainamerica')">Captain America</button>
+          <button class="tab-btn" data-page="thor" onclick="switchPage('thor')">Thor</button>
+          <button class="tab-btn" data-page="hulk" onclick="switchPage('hulk')">Hulk (MCU)</button>
+          <button class="tab-btn" data-page="blackwidow" onclick="switchPage('blackwidow')">Black Widow</button>
+          <button class="tab-btn" data-page="blackpanther" onclick="switchPage('blackpanther')">Black Panther</button>
+          <button class="tab-btn" data-page="captainmarvel" onclick="switchPage('captainmarvel')">Captain Marvel</button>
+          <button class="tab-btn" data-page="hawkeye" onclick="switchPage('hawkeye')">Hawkeye</button>
+          <button class="tab-btn" data-page="strange" onclick="switchPage('strange')">Doctor Strange</button>
+          <button class="tab-btn" data-page="antman" onclick="switchPage('antman')">Ant-Man</button>
+          <button class="tab-btn" data-page="defenders" onclick="switchPage('defenders')">The Defenders</button>
+        </div>
+        <div class="auth-bar" id="auth-bar">
+          <button class="google-login-btn" onclick="signInWithGoogle()" title="Salvar progresso no seu Google Drive">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            Entrar com Google
+          </button>
+        </div>
       </div>
     </nav>
 
@@ -2412,6 +2516,10 @@
       try {
         localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(progressByPage));
       } catch (e) {}
+
+      if (typeof window.scheduleDriveSync === "function") {
+        window.scheduleDriveSync();
+      }
     }
 
     function getActiveData() {
