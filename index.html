@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maratona Marvel • Rumo a Vingadores: Doutor Destino</title>
@@ -30,6 +31,15 @@
     }
 
     body {
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(progressByPage));
+        } catch (e) {}
+      
+        if (typeof window.scheduleDriveSync === "function") {
+          window.scheduleDriveSync();
+        }
+      }
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(circle at 15% 0%, var(--accent-soft), transparent 42%),
@@ -2929,5 +2939,210 @@
     applyTheme(currentPage);
     render();
   </script>
+  <script>
+  const GOOGLE_CLIENT_ID = "1078047939159-21pegu39ghd90780hso9cu3c0bdaip0i.apps.googleusercontent.com";
+  const GOOGLE_SCOPES = [
+    "https://www.googleapis.com/auth/drive.appdata",
+    "https://www.googleapis.com/auth/userinfo.profile",
+    "https://www.googleapis.com/auth/userinfo.email"
+  ].join(" ");
+  const DRIVE_FILE_NAME = "maratona_marvel_progress.json";
+
+  let tokenClient = null;
+  let googleAccessToken = null;
+  let driveProgressFileId = null;
+  let syncTimeout = null;
+
+  function initGoogleAuth() {
+    if (!window.google || !google.accounts || !google.accounts.oauth2) {
+      setTimeout(initGoogleAuth, 300);
+      return;
+    }
+
+    tokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: GOOGLE_SCOPES,
+      callback: async (tokenResponse) => {
+        if (tokenResponse.error) {
+          console.error("Erro OAuth:", tokenResponse);
+          return;
+        }
+        googleAccessToken = tokenResponse.access_token;
+        await handlePostLogin();
+      }
+    });
+  }
+
+  function signInWithGoogle() {
+    if (!tokenClient) {
+      alert("A API do Google ainda está carregando. Tente novamente em instantes.");
+      return;
+    }
+    tokenClient.requestAccessToken({ prompt: "consent" });
+  }
+
+  function signOutGoogle() {
+    if (googleAccessToken && window.google?.accounts?.oauth2) {
+      google.accounts.oauth2.revoke(googleAccessToken, () => {});
+    }
+    googleAccessToken = null;
+    driveProgressFileId = null;
+    renderAuthBar(null);
+  }
+
+  function renderAuthBar(profile) {
+    const authBar = document.getElementById("auth-bar");
+    if (!authBar) return;
+
+    if (!profile) {
+      authBar.innerHTML = `
+        <button class="google-login-btn" onclick="signInWithGoogle()" title="Salvar progresso no seu Google Drive">
+          Entrar com Google
+        </button>
+      `;
+      return;
+    }
+
+    const firstName = escapeHtml((profile.given_name || profile.name || "Usuário").split(" ")[0]);
+    const avatar = profile.picture
+      ? `<img src="${escapeHtml(profile.picture)}" alt="${firstName}" referrerpolicy="no-referrer" />`
+      : "";
+
+    authBar.innerHTML = `
+      <div class="user-chip" title="Sincronizado na pasta privada do seu Google Drive (${escapeHtml(profile.email || "")})">
+        ${avatar}
+        <span class="sync-dot" id="sync-dot"></span>
+        <span>${firstName}</span>
+        <button class="signout-btn" onclick="signOutGoogle()">Sair</button>
+      </div>
+    `;
+  }
+
+  function setSyncDot(syncing) {
+    const dot = document.getElementById("sync-dot");
+    if (dot) dot.classList.toggle("syncing", syncing);
+  }
+
+  async function googleFetch(url, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        ...(options.headers || {}),
+        Authorization: `Bearer ${googleAccessToken}`
+      }
+    });
+
+    if (res.status === 401) {
+      // Token expirou após 1h: solicita renovação silenciosa
+      googleAccessToken = null;
+      tokenClient.requestAccessToken({ prompt: "" });
+      throw new Error("Token expirado; renovando sessão.");
+    }
+    return res;
+  }
+
+  async function handlePostLogin() {
+    setSyncDot(true);
+    try {
+      // 1. Busca nome e avatar do usuário
+      const userRes = await googleFetch("https://www.googleapis.com/oauth2/v3/userinfo");
+      const profile = await userRes.json();
+      renderAuthBar(profile);
+
+      // 2. Procura o arquivo JSON na pasta oculta appDataFolder
+      const query = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+      const listRes = await googleFetch(
+        `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${query}&fields=files(id,name)`
+      );
+      const listData = await listRes.json();
+
+      if (listData.files && listData.files.length > 0) {
+        driveProgressFileId = listData.files[0].id;
+        const fileRes = await googleFetch(
+          `https://www.googleapis.com/drive/v3/files/${driveProgressFileId}?alt=media`
+        );
+        const cloudProgress = await fileRes.json();
+
+        // Mescla progresso local com o salvo no Google Drive sem perder marcações
+        Object.keys(progressByPage).forEach((pageKey) => {
+          progressByPage[pageKey] = {
+            ...(cloudProgress[pageKey] || {}),
+            ...(progressByPage[pageKey] || {})
+          };
+        });
+
+        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(progressByPage));
+        render();
+        await saveProgressToDrive();
+      } else {
+        // Primeira vez: cria o arquivo na appDataFolder com o progresso atual
+        await saveProgressToDrive();
+      }
+    } catch (err) {
+      console.error("Erro na sincronização com Google Drive:", err);
+    } finally {
+      setSyncDot(false);
+    }
+  }
+
+  window.scheduleDriveSync = function () {
+    if (!googleAccessToken) return;
+    clearTimeout(syncTimeout);
+    // Debounce de 800ms para agrupar cliques rápidos em uma única requisição
+    syncTimeout = setTimeout(saveProgressToDrive, 800);
+  };
+
+  async function saveProgressToDrive() {
+    if (!googleAccessToken) return;
+    setSyncDot(true);
+
+    try {
+      const jsonBody = JSON.stringify(progressByPage);
+
+      if (driveProgressFileId) {
+        await googleFetch(
+          `https://www.googleapis.com/upload/drive/v3/files/${driveProgressFileId}?uploadType=media`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: jsonBody
+          }
+        );
+      } else {
+        const boundary = "maratona_marvel_boundary";
+        const metadata = JSON.stringify({
+          name: DRIVE_FILE_NAME,
+          parents: ["appDataFolder"]
+        });
+
+        const multipartBody =
+          `--${boundary}\r\n` +
+          `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+          `${metadata}\r\n` +
+          `--${boundary}\r\n` +
+          `Content-Type: application/json\r\n\r\n` +
+          `${jsonBody}\r\n` +
+          `--${boundary}--`;
+
+        const createRes = await googleFetch(
+          "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
+          {
+            method: "POST",
+            headers: { "Content-Type": `multipart/related; boundary=${boundary}` },
+            body: multipartBody
+          }
+        );
+        const created = await createRes.json();
+        driveProgressFileId = created.id;
+      }
+    } catch (err) {
+      console.error("Erro ao gravar no Google Drive:", err);
+    } finally {
+      setSyncDot(false);
+    }
+  }
+
+  window.addEventListener("load", initGoogleAuth);
+</script>
 </body>
 </html>
