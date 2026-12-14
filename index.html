@@ -197,6 +197,30 @@
       color: #fca5a5;
     }
 
+    /* Rodapé e Link da Política de Privacidade */
+    .site-footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+    
     @media (max-width: 760px) {
       .nav-inner {
         flex-wrap: wrap;
@@ -1008,7 +1032,12 @@
       </div>
     </section>
 
-    <main id="acts-container"></main>
+  <main id="acts-container"></main>
+
+    <footer class="site-footer">
+      <span>Project Marvel Tracker • Checklist Interativo</span>
+      <a href="privacidade.html">Política de Privacidade</a>
+    </footer>
   </div>
 
   <!-- Hover Magnifying Glass Loupe -->
