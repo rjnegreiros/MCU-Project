@@ -13,7 +13,7 @@ This project was developed with the assistance of **Google Gemini** for code and
 ### Direitos Autorais e Aviso Legal / Copyright & Legal Disclaimer
 * All poster images and promotional artwork belong exclusively to their respective studios and copyright holders.
 
-* **Marvel Studios**, **MCU**, **Hulu**, **Disney+**, **Netflix+**, and all other mentioned trademarks are registered trademarks of their respective owners.
+* **Marvel Studios**, **MCU**, **Hulu**, **Disney+**, **Netflix**, and all other mentioned trademarks are registered trademarks of their respective owners.
 
 * This is an unofficial, non-commercial fan project created strictly for personal and educational tracking purposes.
 
