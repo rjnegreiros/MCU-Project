@@ -1,8 +1,7 @@
 ## Autoria, Uso de IA, Fontes e Direitos Autorais / ## Authorship, AI Assistance, Sources & Copyright Notice
 
-### Desenvolvimento e Uso de IA
+### Desenvolvimento e Uso de IA / ### Development & AI Assistance
 Este projeto foi desenvolvido com o auxílio do **Google Gemini** para suporte no código e na documentação, com revisão, testes e adaptações realizados pelo autor do repositório.
-### Development & AI Assistance
 This project was developed with the assistance of **Google Gemini** for code and documentation support, thoroughly reviewed, tested, and adapted by the repository author.
 
 ### Fontes de Dados e Referências / ### Data Sources & References
